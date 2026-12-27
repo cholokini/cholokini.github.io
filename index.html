@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cholo Kini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, tidy everyday shopping app; lots of white, nothing shouting
+   IDEA a neat shelf of price tags: every offer is one quiet card with a single red number
+   PICTURE the offers themselves, in clean rows by category, starting right under the header
+   COLOUR white ground, near-black ink, logo red #E81B44 only for numbers, active states and buttons
+   TYPE Poppins for everything, Playfair Display italic only for one highlight word, Hind Siliguri for Bangla
+   LAYOUT white header with logo, area picker, search; icon category row; offer rows; phone stacks the header */
+:root{color-scheme:light;--red:#e81b44;--red2:#e81b44;--bg:#ffffff;--tile:#fff3f5;--soft:#f5f5f6;--ink:#111111;--mute:#6b6b70;--line:#ececee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+.bn{font-family:"Hind Siliguri",Poppins,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:#e81b44;color:#fff;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap;padding-block:12px}
+.logo{width:168px;flex:none;display:block}
+.logo img{display:block;width:100%}
+.loc{display:flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;padding:8px 10px;border-radius:12px;min-height:44px;text-align:left}
+.loc:hover{background:rgba(255,255,255,.16)}
+.loc{color:#fff}
+.loc svg{color:#fff;flex:none}
+.loc small{display:block;font-size:12px;color:#fff;opacity:.85;line-height:1.2}
+.loc b{display:block;font-weight:600;font-size:15px;line-height:1.3;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.search{flex:1 1 300px;display:flex;align-items:center;gap:8px;background:#fff;color:#111;border-radius:12px;padding:0 14px;min-height:46px}
+.search svg{color:var(--mute);flex:none}
+.search input{border:0;outline:0;background:none;font-size:16px;padding:10px 0;width:100%}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{padding:10px 12px;border-radius:12px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.nav a{color:#fff}
+.nav a:hover{background:rgba(255,255,255,.16)}
+.nav a.on{background:rgba(255,255,255,.16)}
+.nav .count{color:#fff;font-weight:600}
+.nav a.cta{border:1.5px solid #fff;color:#fff;font-weight:600}
+.nav a.cta:hover{background:#fff;color:#e81b44}
+.top{justify-content:space-between;flex-wrap:nowrap}
+.nav{margin-left:auto}
+.nav a{white-space:nowrap}
+.ico{width:44px;height:44px;border-radius:12px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.ico:hover,.ico[aria-expanded=true]{background:rgba(255,255,255,.16)}
+.sbox{padding-bottom:14px}
+.sbox .wrap{display:flex;gap:8px;align-items:center}
+.sbox .search{flex:1}
+.sm-t{display:none}
+main{min-height:60vh}
+.hero{text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:min(calc((100svh - 77px)*.85),646px);padding-block:clamp(60px,8.5vw,119px)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:500}
+.pill i{width:22px;height:22px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.pill i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.hero h1{font-size:clamp(36px,6vw,74px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0 auto 20px}
+.hero h1 em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;color:var(--red);letter-spacing:-.01em}
+.hero h1 svg{display:inline-block;width:1.9em;height:.92em;vertical-align:-.1em;border-radius:999px;margin:0 .08em}
+.hero p.sub{max-width:40em;margin:0 auto;color:var(--mute);font-size:17px}
+.finder{margin:40px auto 0;width:100%;max-width:760px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;text-align:left}
+.cb{position:relative}
+.cbbox{position:relative;display:flex;align-items:center;border:1px solid #d6d6db;border-radius:12px;background:#fff;min-height:58px;padding:0 8px 0 16px;transition:border-color .15s}
+.cb.open .cbbox,.cbbox:focus-within{border-color:#111}
+.cbbox label{position:absolute;top:-9px;left:12px;background:#fff;padding:0 6px;font-size:12px;font-weight:600;color:#111;line-height:16px}
+.cbbox input{border:0;outline:0;background:none;font-size:16px;font-weight:500;color:#111;width:100%;padding:16px 0}
+.cbbox input::placeholder{color:#9a9aa1;font-weight:400}
+.clr{flex:none;width:36px;height:36px;border:0;background:none;border-radius:50%;color:#111;display:grid;place-items:center;cursor:pointer}
+.clr:hover{background:#f3f3f5}
+.cbl{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(17,17,17,.14);list-style:none;margin:0;padding:10px 0;max-height:320px;overflow-y:auto}
+.cbl .hd{font-size:13px;font-weight:600;color:#111;padding:6px 18px 8px}
+.cbl li[role=option]{display:flex;align-items:center;gap:14px;padding:11px 18px;cursor:pointer;font-size:15px;color:#111}
+.cbl li[role=option] svg{flex:none;color:#111}
+.cbl li[role=option] small{color:#8a8a90;font-size:13px;margin-left:auto;padding-left:8px;white-space:nowrap}
+.cbl li[role=option]:hover,.cbl li.act{background:#fff3f5}
+.cbl .none{padding:10px 18px;font-size:14px;color:#8a8a90}
+.go{width:58px;height:58px;border-radius:12px;border:0;background:#e81b44;color:#fff;display:grid;place-items:center;cursor:pointer}
+.go:hover{background:#c9102f}
+.err{grid-column:1/-1;color:#c9102f;font-size:14px;margin:0}
+.done{margin-top:14px;font-size:14px;color:var(--mute)}
+.done b{color:var(--ink)}
+
+.cats{display:flex;gap:8px;overflow-x:auto;padding-block:20px 8px;border-top:1px solid var(--line);scrollbar-width:none}
+.cat{flex:none;display:grid;justify-items:center;gap:8px;width:104px;border:0;background:none;cursor:pointer;padding:6px 4px;border-radius:14px;font-size:14px;font-weight:500;color:var(--ink)}
+.cat i{width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);transition:background .2s}
+.cat:hover i{background:var(--tile)}
+.cat.on i{background:var(--red);color:#fff}
+.cat.on{color:var(--red2)}
+.hello{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:40px 4px;border-top:1px solid var(--line)}
+.hello h1{font-size:clamp(30px,3.8vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:600}
+.hello p{margin:0;color:var(--mute);font-size:15px}
+section{padding-block:28px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h2{font-size:21px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.01em}
+h2 span{color:var(--mute);font-weight:400;font-size:15px;margin-left:6px}
+.arrows{display:flex;gap:8px;align-items:center}
+.arrows a{color:var(--red2);font-weight:500;font-size:15px;margin-right:6px}
+.arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.arr:hover{border-color:var(--ink)}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.row>.card{flex:0 0 236px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 18px}
+.card{display:flex;flex-direction:column;gap:10px;position:relative}
+.tile{background:var(--soft);border-radius:16px;aspect-ratio:16/10;padding:18px;display:grid;place-items:center;transition:transform .2s;text-align:center}
+.tile img{max-width:70%;max-height:60%;object-fit:contain}
+.tile{background:var(--tb,#999)}
+.tile.has-logo{background:#fff;box-shadow:inset 0 0 0 1px #ececec}.tile.has-logo img{max-width:62%;max-height:52%}
+.lg{display:flex;align-items:center;gap:10px;color:var(--lf);max-width:86%}
+.lg i{font-style:normal;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--lf) 20%,transparent);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.lg span{font-weight:700;font-size:19px;line-height:1.15;text-align:left;letter-spacing:-.01em}
+.detail .lg{padding:16px 26px 16px 16px;gap:14px}.detail .lg i{width:56px;height:56px;font-size:22px;border-radius:14px}.detail .lg span{font-size:clamp(22px,3vw,34px)}
+.wm{font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.02em;color:var(--ink);max-width:90%}
+.detail .tile .wm{font-size:clamp(32px,4vw,48px)}
+.info b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.info .disc{display:block;color:var(--red);font-weight:700;font-size:18px;line-height:1.3;margin-top:2px}
+.info p{margin:4px 0 6px;color:var(--mute);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.smp{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 6px;vertical-align:2px}
+.end{display:block;font-size:13px;color:var(--mute)}
+.end em{font-style:normal;color:var(--red);font-weight:600;margin-left:4px}
+.tag{display:inline-block;font-size:13px;color:var(--mute);white-space:nowrap}
+.tag.hot,.tag.soon{color:var(--red2);font-weight:600}
+.tag+.tag::before{content:"·";margin:0 6px;color:var(--mute)}
+.save{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.save[aria-pressed=true]{color:var(--red)}
+.save[aria-pressed=true] svg{fill:var(--red)}
+.brands{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.bc{flex:none;width:92px;text-align:center;font-size:14px;font-weight:500;line-height:1.3}
+.bc i{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 8px;border-radius:50%;border:1px solid var(--line);font-style:normal;font-weight:600;font-size:26px;color:var(--red2)}
+.bc:hover i{border-color:var(--red)}
+.bc span{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.ini{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--red2);font-weight:600;font-size:14px}
+.bwall{background:#e81b44;text-align:center;padding-block:clamp(36px,4.5vw,56px);margin-block:24px;overflow:hidden}
+.lbl{display:inline-block;background:#fff;color:#e81b44;font-size:13px;font-weight:600;border-radius:6px;padding:4px 12px}
+.bwall h2{font-size:clamp(30px,4.2vw,50px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 auto clamp(24px,3vw,36px);max-width:16em;padding-inline:16px;color:#fff}
+.bwall h2 em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.01em}
+.mq{display:flex;width:max-content;margin-bottom:16px}
+.mq+.mq{margin-bottom:0}
+.mq:hover .tr{animation-play-state:paused}
+.tr{display:flex;gap:16px;padding-right:16px;animation:mq 40s linear infinite reverse}
+.mq.rev .tr{animation-duration:52s}
+.mq.rev{margin-left:-90px}
+@keyframes mq{to{transform:translateX(-100%)}}
+.lc{flex:none;width:212px;height:92px;background:#fff;border-radius:6px;display:grid;place-items:center;padding:10px 14px;box-shadow:0 8px 20px rgba(80,0,20,.18);transition:transform .2s}
+.lc:hover{transform:translateY(-3px)}
+.lw{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.1;text-align:left}
+.lw i{font-style:normal;flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:12px}
+.seeall{display:inline-flex;align-items:center;gap:12px;margin-top:6px;font-weight:500;color:#fff;min-height:44px}
+.seeall b{width:28px;height:28px;background:#fff;color:#e81b44;display:grid;place-items:center;border-radius:4px}
+.seeall:hover b{background:#111;color:#fff}
+@media(max-width:440px){.lc{width:168px;height:74px}.lw{font-size:15px}.lw i{width:30px;height:30px;font-size:11px}.tr{gap:12px;padding-right:12px}.mq{margin-bottom:12px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;border:0;cursor:pointer;white-space:nowrap}
+.btn.line{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.line:hover{border-color:var(--ink)}
+.forb{background:#e81b44;color:#fff;border-radius:20px;padding:28px clamp(20px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.forb h2{font-size:22px}
+.forb p{margin:4px 0 0;color:#fff;opacity:.9}
+.forb .btn{background:#fff;color:#e81b44}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:32px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.soc{display:flex;gap:6px;margin-left:6px}
+.soc a{color:#e81b44;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.soc a:hover{background:#fff3f5;color:#c9102f}
+footer a:hover{color:var(--ink)}
+.empty{background:var(--soft);border-radius:16px;padding:40px 20px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);margin-bottom:4px}
+.empty a{color:var(--red2);font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.tabs button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.note{font-size:13px;color:var(--mute);margin:24px 0 0}
+.crumb{font-size:14px;color:var(--mute);padding-top:24px}
+.crumb a:hover{color:var(--red2)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;padding-top:16px}
+.detail .tile{aspect-ratio:4/3;padding:28px;border-radius:20px}
+.detail h1{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.01em;margin:8px 0 10px;font-weight:600}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;margin:24px 0;padding:20px 0;border-block:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.bhead{display:flex;gap:18px;align-items:center;padding-top:20px;flex-wrap:wrap}
+.bhead i{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;border:1px solid var(--line);font-style:normal;font-weight:600;font-size:30px;color:var(--red2)}
+.bhead h1{margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.15}
+.bhead p{margin:2px 0 0;color:var(--mute)}
+.bhead .btn{margin-left:auto}
+.az{columns:4 220px;column-gap:32px}
+.az div{break-inside:avoid;margin-bottom:22px}
+.az h3{font-size:14px;color:var(--red2);margin:0 0 4px;font-weight:600}
+.az a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.az a:hover{color:var(--red2)}
+.az a span{color:var(--mute);font-size:13px;white-space:nowrap}
+form.f{display:grid;gap:16px;max-width:620px}
+form.f label{display:grid;gap:6px;font-weight:500;font-size:14px}
+form.f input,form.f textarea,form.f select,dialog input,dialog select{font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-height:46px;width:100%}
+form.f .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ok{background:var(--tile);border-radius:12px;padding:14px 16px;font-size:15px}
+dialog{border:0;border-radius:20px;padding:28px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.18)}
+dialog::backdrop{background:rgba(20,10,14,.35)}
+dialog h2{margin-bottom:4px}
+dialog p{margin:0 0 18px;color:var(--mute);font-size:14px}
+dialog label{display:grid;gap:6px;font-weight:500;font-size:14px;margin-bottom:14px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 18px}
+.picks button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.picks button:hover{border-color:var(--red);color:var(--red2)}
+[hidden]{display:none!important}
+@media(max-width:900px){.hide-m{display:none!important}}
+@media(max-width:700px){.top{gap:8px;min-height:64px}.logo{width:140px}.nav{gap:2px}.nav a{padding:8px 10px;font-size:14px}.detail{grid-template-columns:1fr;gap:24px}form.f .two{grid-template-columns:1fr}.cat{width:84px}.cat i{width:56px;height:56px}.bhead .btn{margin-left:0}}
+@media(max-width:360px){.nav a{font-size:13px;padding:8px 6px}.ico{width:40px}.logo{width:108px}.hero h1{font-size:34px}}
+@media(max-width:600px){.finder{grid-template-columns:1fr;gap:16px}.go{width:100%;height:54px}}
+@media(max-width:440px){.lg-t{display:none}.sm-t{display:inline}.logo{width:124px}.hero{padding-block:48px}.wrap{padding-inline:14px}.lg span{font-size:14px}.lg i{width:30px;height:30px;font-size:12px}.lg{padding:8px 12px 8px 8px;gap:8px}.grid{grid-template-columns:1fr 1fr;gap:22px 12px}.row>.card{flex-basis:200px}.wm{font-size:17px}.tile{padding:12px}.info .disc{font-size:16px}.loc b{max-width:150px}}
+@media(prefers-reduced-motion:reduce){.tile,.cat i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#home" aria-label="Cholo Kini home"><img src="logo-white.png" alt="Cholo Kini"></a>
+    <nav class="nav"><a class="hide-m" href="#offers" data-r="offers">All offers</a><a class="hide-m" href="#brands" data-r="brands">Brands</a><button class="ico" id="sbtn" type="button" aria-label="Search" aria-expanded="false" aria-controls="sbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><a class="cta" href="#for-brands"><span class="lg-t">List your offer</span><span class="sm-t">List offer</span></a></nav>
+  </div>
+  <div class="sbox" id="sbox" hidden><div class="wrap"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search brands or offers" aria-label="Search offers"></label><button class="ico" id="sclose" type="button" aria-label="Close search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+</header>
+<main id="app"></main>
+<footer><div class="wrap"><div>© 2026 Cholo Kini. We show public offers; check final terms with each brand. Brands: message us and we’ll take any offer down.</div><nav><a href="#offers">All offers</a><a href="#brands">Brands</a><a href="#for-brands">List your offer</a><span class="soc"><a href="https://www.facebook.com/profile.php?id=61575547628536" target="_blank" rel="noopener" aria-label="Cholo Kini on Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></span></nav></div></footer>
+<dialog id="dlg">
+  <form method="dialog" id="locform">
+    <h2>Where are you?</h2>
+    <p>We'll show offers in your city first. Online offers work everywhere.</p>
+    <label>City<select id="l-city"></select></label>
+    <label>Area<input id="l-area" placeholder="e.g. Shantinagar" autocomplete="off"></label>
+    <div class="picks" id="picks"></div>
+    <div class="acts"><button class="btn" value="save" type="submit">Show offers</button><button class="btn line" value="cancel" type="button" id="l-cancel">Cancel</button></div>
+  </form>
+</dialog>
+<script>
+{
+const CATS=[["all","All offers"],["fashion","Fashion & Shoes"],["travel","Resorts & Flights"],["tech","Tech & Gadgets"],["grocery","Grocery & Shopping"],["food","Restaurants"]];
+const CH="2026-12-27";
+const O=[
+{id:"apex-weekend",b:"Apex",c:"fashion",pre:"Flat",big:"15%",u:"OFF",t:"Weekend Bonanza: 15% off everything",d:"Flat 15% off everything online, plus Sneaker Mania with 15% off all sneakers.",ch:"Online",url:"https://www.apex4u.com",score:9},
+{id:"bata-25",b:"Bata",c:"fashion",pre:"Flat",big:"25%",u:"OFF",t:"25% off best sellers and new arrivals",d:"Best sellers and new arrivals, including Hush Puppies, North Star and Weinbrenner. Digital gift cards are 25% off too.",ch:"Online",url:"https://www.batabd.com",score:9},
+{id:"catseye-15",b:"Cat's Eye",c:"fashion",pre:"Up to",big:"15%",u:"OFF",t:"Up to 15% off blazers and shirts",d:"15% off blazers and corduroy shirts, 10% off selected formal and casual shirts. Free delivery over Tk 3,000.",ch:"Online",url:"https://www.catseye.com.bd",score:7},
+{id:"fabrilife-43",b:"Fabrilife",c:"fashion",pre:"Up to",big:"43%",u:"OFF",t:"Markdowns up to 43% off",d:"Jackets and everyday wear marked down. 10% bKash cashback up to Tk 200 on orders over Tk 799, and 5% off on the app.",ch:"Online",url:"https://fabrilife.com",score:8},
+{id:"daraz-1-1",b:"Daraz",c:"grocery",pre:"Up to",big:"63%",u:"OFF",t:"1.1 Sale and daily Flash Sale",d:"1.1 Sale pages for fashion, electronics, home and winter items, plus a Flash Sale that changes through the day.",ch:"Online",url:"https://www.daraz.com.bd",score:9},
+{id:"arogga-79",b:"Arogga",c:"grocery",pre:"Up to",big:"79%",u:"OFF",t:"Flash sale up to 79% off",d:"Skincare, haircare and personal care, with Buy 1 Get 1 and Buy 2 Get 1 deals on selected items.",ch:"Online",url:"https://www.arogga.com",score:9},
+{id:"medeasy-bogo",b:"MedEasy",c:"grocery",pre:"Buy 1",big:"1+1",u:"50% OFF",t:"Buy 1 Get 1 at 50% off",d:"SkinO and Glow Me shower gels, lotions and shampoo. Serums up to 50% off. Free delivery on medicine orders of Tk 1,000+.",ch:"Online",url:"https://www.medeasy.health",score:8},
+{id:"othoba-50",b:"Othoba",c:"grocery",pre:"Flat",big:"50%",u:"OFF",t:"50% off wireless headphones",d:"Flash sale this week, plus Hot Deals of the Day on air fryers, water purifiers, washers and more.",ch:"Online",url:"https://www.othoba.com",score:8},
+{id:"chaldal-first",b:"Chaldal",c:"grocery",pre:"First order",big:"5%",u:"OFF",t:"5% off your first app order",d:"Groceries on the Chaldal app, plus Deal of the Day discounts while stock lasts.",ch:"Online",city:"Dhaka",url:"https://chaldal.com",score:6},
+{id:"gadget-gear-save",b:"Gadget & Gear",c:"tech",pre:"Save up to",big:"Tk 70K",u:"",t:"Big price cuts on Apple and gaming",d:"MacBooks, iPhones, iPads, PS5 and JBL or Marshall speakers. 0% EMI and exchange available.",ch:"Online & in-store",url:"https://gadgetandgear.com",score:9},
+{id:"apple-gadgets-yearend",b:"Apple Gadgets",c:"tech",pre:"Save up to",big:"Tk 40K",u:"",t:"Year-End Mega Sale",d:"Inverter ACs, washing machines, fridges, iPhones and MacBooks. Happy Hour prices daily from 10 pm.",ch:"Online & in-store",url:"https://www.applegadgetsbd.com",score:9},
+{id:"grand-sultan-winter",b:"Grand Sultan Tea Resort",c:"travel",pre:"Winter Escape",big:"Special",u:"RATE",t:"Winter Escape: special room rate + free breakfast",d:"Special room rate with complimentary breakfast at Grand Sultan Tea Resort & Golf, Sreemangal. Rate shown on their offer page.",end:"2027-01-31",ch:"Direct booking",city:"Moulvibazar",where:"Sreemangal",url:"https://grandsultanresort.com/special-offers/",score:8},
+{id:"air-astra-10",b:"Air Astra",c:"travel",pre:"Code AIRASTRA10",big:"10%",u:"OFF",t:"10% off base fare",d:"Book on the website or app with code AIRASTRA10. Blackout dates apply.",ch:"Online",url:"https://airastra.com",score:8},
+{id:"novoair-10",b:"NovoAir",c:"travel",pre:"Web offer",big:"10%",u:"OFF",t:"10% off web bookings",d:"Domestic flights booked on the website. Cox's Bazar holiday package also available.",ch:"Online",url:"https://www.flynovoair.com",score:7},
+{id:"fp-wow-momo",b:"Wow Momo Foods",c:"food",pre:"On foodpanda",big:"15%",u:"OFF",t:"15% off momos on foodpanda",d:"Wow Momo Foods, Banani. 15% off with free delivery when you order on foodpanda.",ch:"foodpanda",city:"Dhaka",where:"Banani",url:"https://www.foodpanda.com.bd/restaurant/zeq9/wow-momo-foods-banani",score:7},
+{id:"fp-marinozz",b:"Marinozz",c:"food",pre:"On foodpanda",big:"15%",u:"OFF",t:"15% off rice dishes on foodpanda",d:"15% off (shown as up to Tk 50 on foodpanda) with free delivery.",ch:"foodpanda",city:"Dhaka",url:"https://www.foodpanda.com.bd/restaurant/n67n/marinozz-n67n",score:6},
+{id:"fp-foyaz",b:"Foyaz Special",c:"food",pre:"On foodpanda",big:"15%",u:"OFF",t:"15% off on foodpanda",d:"15% off with free delivery when you order on foodpanda.",ch:"foodpanda",city:"Dhaka",url:"https://www.foodpanda.com.bd/restaurant/x83b/foyaz-special-x83b",score:6},
+{id:"fp-crust-co",b:"Crust & Co.",c:"food",pre:"On foodpanda",big:"15%",u:"OFF",t:"15% off snacks on foodpanda",d:"15% off (shown as up to Tk 50 on foodpanda) with free delivery.",ch:"foodpanda",city:"Dhaka",url:"https://www.foodpanda.com.bd/restaurant/ucc4/crust-and-co-ucc4",score:5},
+{id:"fp-nothing-but-fries",b:"Nothing But Fries",c:"food",pre:"On foodpanda",big:"15%",u:"OFF",t:"15% off fries on foodpanda",d:"15% off (shown as up to Tk 50 on foodpanda) with free delivery.",ch:"foodpanda",city:"Dhaka",url:"https://www.foodpanda.com.bd/restaurant/aobg/nothing-but-fries",score:5},
+{id:"illiyeen-yearend",b:"Illiyeen",c:"fashion",pre:"Up to",big:"70%",u:"OFF",t:"Year End Sale",d:"Panjabis 65%+ off and thobes 70%+ off in the Year End Sale.",ch:"Online & in-store",url:"https://ilyn.global/bd/en",score:9},
+{id:"infinity-40-50",b:"Infinity Mega Mall",c:"fashion",pre:"Flat",big:"50%",u:"OFF",t:"Festive sale: flat 40% and 50% off",d:"Flat 40% and 50% off on sale items for men, women and kids.",ch:"Online & in-store",url:"https://infinitymegamall.com",score:9},
+{id:"gentlepark-30",b:"Gentle Park",c:"fashion",pre:"Flat",big:"30%",u:"OFF",t:"Year-end sale, online only",d:"30% off jackets, hoodies, sweaters, blazers and kids' wear. Online only.",ch:"Online",url:"https://www.gentlepark.com",score:8},
+{id:"deen-winterfest",b:"Deen Commerce",c:"fashion",pre:"Up to",big:"50%",u:"OFF",t:"Winter Fest",d:"Up to 50% off jackets, denim, polos and wallets in the Winter Fest section.",ch:"Online",url:"https://deencommerce.com",score:8},
+{id:"twelve-40",b:"Twelve",c:"fashion",pre:"Flat",big:"40%",u:"OFF",t:"Winter Deals and Super Sale",d:"40% off selected styles in Winter Deals and Super Sale.",ch:"Online & in-store",url:"https://www.twelvebd.com",score:8},
+{id:"lotto-40",b:"Lotto",c:"fashion",pre:"Up to",big:"40%",u:"OFF",t:"Shoe sale",d:"30% off football and lifestyle shoes, 40% off sport slides.",ch:"Online & in-store",url:"https://www.lottobd.com",score:7},
+{id:"dorjibari-50",b:"Dorjibari",c:"fashion",pre:"Flat",big:"50%",u:"OFF",t:"Fragrance 50% off + New Year Sale",d:"50% off fragrances, plus a New Year Sale collection.",ch:"Online",url:"https://www.dorjibari.com.bd",score:6},
+{id:"kaykraft-20",b:"Kay Kraft",c:"fashion",pre:"About",big:"20%",u:"OFF",t:"New arrivals on sale",d:"About 20% off sarees, salwar kameez, kurtis and panjabis.",ch:"Online & in-store",url:"https://www.kaykraft.com",score:6},
+{id:"ecstasy-12",b:"Ecstasy",c:"fashion",pre:"Flat",big:"12%",u:"OFF",t:"12% off new arrivals",d:"12% off new arrival sweaters, jackets, tees and overcoats.",ch:"Online & in-store",url:"https://www.ecstasybd.com",score:5},
+{id:"sayeman-nye",b:"Sayeman Beach Resort",c:"travel",pre:"From",big:"Tk 37,800",u:"",t:"New Year's Eve Getaway",d:"2 persons, 2 nights with gala dinner and program entry. 30 Dec to 1 Jan stays.",ch:"Direct booking",url:"https://sayemanresort.com/special-offer-package-deal-dicount-honeymoon-couple-family-low-rate-best-rate/",score:8},
+{id:"techland-flash",b:"Techland",c:"tech",pre:"Save up to",big:"Tk 6,600",u:"",t:"Year End Winter Sale flash deals",d:"Flash deals on TVs, SSDs, RAM, room heaters and air fryers.",ch:"Online & in-store",url:"https://www.techlandbd.com",score:8},
+{id:"sumash-flash",b:"Sumash Tech",c:"tech",pre:"Save up to",big:"Tk 25,501",u:"",t:"Flash sale on phones and laptops",d:"Galaxy S25 Ultra, OnePlus 13s, iPhone 16, gaming laptops and earbuds.",ch:"Online & in-store",url:"https://www.sumashtech.com",score:8},
+{id:"potaka-deals",b:"Potaka IT",c:"tech",pre:"Up to",big:"42%",u:"OFF",t:"Exclusive PC deals",d:"Discounts on GPUs, monitors, PC cases, coolers and power supplies.",ch:"Online & in-store",url:"https://www.potakait.com",score:7},
+{id:"rokomari-clearance",b:"Rokomari",c:"grocery",pre:"Up to",big:"70%",u:"OFF",t:"Clearance Sale 2026",d:"Books and more up to 70% off, plus 10% bKash cashback. Ends in the next few days.",ch:"Online",url:"https://www.rokomari.com",score:9},
+{id:"shajgoj-bogo",b:"Shajgoj",c:"grocery",pre:"Buy 1",big:"1+1",u:"FREE",t:"Buy 1 Get 1 and Clearance",d:"Buy 1 Get 1, combos and clearance on Unilever, Marico, Dabur, The Ordinary and more.",ch:"Online",url:"https://shop.shajgoj.com",score:7},
+{id:"lazz-hot",b:"Lazz Pharma",c:"grocery",pre:"Up to",big:"20%",u:"OFF",t:"Hot Deal Products",d:"Up to 20% off supplements, medical devices and baby care.",ch:"Online & in-store",url:"https://www.lazzpharma.com",score:6},
+{id:"ghorer-winter",b:"Ghorer Bazar",c:"grocery",pre:"Up to",big:"14%",u:"OFF",t:"Winter gurr, honey and dates deals",d:"Patali and jhola gurr combos, honey, ghee and Ajwa dates up to 14% off.",ch:"Online",url:"https://www.ghorerbazar.com",score:6},
+{id:"khaas-honey",b:"Khaas Food",c:"grocery",pre:"Save",big:"Tk 980",u:"",t:"Honey combo deals",d:"Shashroy Plus Honey Combo Tk 980 off, Shashroy Honey Combo Tk 616 off.",ch:"Online",url:"https://www.khaasfood.com",score:5},
+{id:"seapearl-nye",b:"Sea Pearl Beach Resort",c:"travel",pre:"NYE from",big:"Tk 3,000",u:"",t:"New Year's Eve DJ night and gala dinner",d:"DJ show Tk 3,000 for 2 persons. Gala dinner + full event Tk 6,000 for 2 persons. 31 Dec at Inani, Cox's Bazar.",end:"2026-12-31",ch:"Direct booking",city:"Cox's Bazar",where:"Inani Beach",url:"https://www.facebook.com/seapearlcoxsbazar",score:8},
+{id:"ocean-paradise-nye",b:"Ocean Paradise Hotel & Resort",c:"travel",pre:"NYE stay from",big:"Tk 17,500",u:"",t:"Dance & Dine in Paradise: New Year's Eve stays",d:"1 night package from Tk 17,500, 2 nights from Tk 26,000, with the 31 Dec music night.",end:"2026-12-31",ch:"Direct booking",city:"Cox's Bazar",where:"Kolatoli",url:"https://www.facebook.com/oceanparadisehotel",score:8},
+{id:"kacchibhai-foodi50",b:"Kacchi Bhai",c:"food",pre:"On Foodi",big:"50%",u:"OFF",t:"50% off on Foodi with code KB50",d:"50% off all Kacchi Bhai specials on the Foodi app. Minimum order Tk 300, up to Tk 200 off. Code KB50.",end:"2026-12-31",ch:"Foodi app",city:"Dhaka",url:"https://www.facebook.com/KacchiBhaiOfficial",score:9}
+];
+const MORE=[["Yellow", "fashion"], ["Sailor", "fashion"], ["Le Reve", "fashion"], ["Ecstasy", "fashion"], ["Easy Fashion", "fashion"], ["Infinity Mega Mall", "fashion"], ["Richman", "fashion"], ["Gentle Park", "fashion"], ["Sara Lifestyle", "fashion"], ["Kay Kraft", "fashion"], ["Bay Emporium", "fashion"], ["Sultan's Dine", "food"], ["Kacchi Bhai", "food"], ["Star Kabab", "food"], ["Fakruddin Biryani", "food"], ["Chillox", "food"], ["Takeout", "food"], ["Madchef", "food"], ["Pizzaburg", "food"], ["KFC Bangladesh", "food"], ["Pizza Hut Bangladesh", "food"], ["Domino's Bangladesh", "food"], ["Burger King Bangladesh", "food"], ["Khana's", "food"], ["Tasty Treat", "food"], ["Crimson Cup", "food"], ["Shwapno", "grocery"], ["Meena Bazar", "grocery"], ["Unimart", "grocery"], ["Agora", "grocery"], ["Rokomari", "grocery"], ["Priyoshop", "grocery"], ["Khaas Food", "grocery"], ["Ghorer Bazar", "grocery"], ["Lazz Pharma", "grocery"], ["Shajgoj", "grocery"], ["Star Tech", "tech"], ["Ryans", "tech"], ["Techland", "tech"], ["Pickaboo", "tech"], ["Sumash Tech", "tech"], ["Potaka IT", "tech"], ["Walton", "tech"], ["Transcom Digital", "tech"], ["Singer Bangladesh", "tech"], ["Vision Electronics", "tech"], ["Samsung Bangladesh", "tech"], ["Xiaomi Bangladesh", "tech"], ["Realme Bangladesh", "tech"], ["US-Bangla Airlines", "travel"], ["Biman Bangladesh", "travel"], ["ShareTrip", "travel"], ["GoZayaan", "travel"], ["Flight Expert", "travel"], ["Sayeman Beach Resort", "travel"], ["Ocean Paradise Hotel", "travel"], ["Long Beach Hotel", "travel"], ["Royal Tulip Sea Pearl", "travel"], ["Grand Sultan Tea Resort", "travel"], ["Dusai Resort", "travel"], ["Sairu Hill Resort", "travel"], ["Momo Inn", "travel"]];
+
+const X={"apex-weekend": ["Flat 15% off", "Everything online, plus all sneakers"], "bata-25": ["25% off", "Best sellers, new arrivals and gift cards"], "catseye-15": ["Up to 15% off", "Blazers and selected shirts"], "fabrilife-43": ["Up to 43% off", "Jackets and everyday wear"], "daraz-1-1": ["Up to 63% off", "1.1 Sale and Flash Sale deals"], "arogga-79": ["Up to 79% off", "Skincare and personal care"], "medeasy-bogo": ["Buy 1 Get 1 at 50% off", "Shower gels, lotions and shampoo"], "othoba-50": ["Flat 50% off", "Wireless headphones"], "chaldal-first": ["5% off first app order", "Groceries on the Chaldal app"], "gadget-gear-save": ["Up to Tk 70,000 off", "MacBooks, iPhones, PS5 and speakers"], "apple-gadgets-yearend": ["Up to Tk 40,885 off", "ACs, appliances and Apple products"], "air-astra-10": ["10% off base fare", "Flights booked on the website or app"], "novoair-10": ["10% off", "Domestic flights booked online"], "fp-wow-momo": ["15% off on foodpanda", "Momos, Banani"], "fp-marinozz": ["15% off on foodpanda", "Rice dishes"], "fp-foyaz": ["15% off on foodpanda", "All menu items"], "fp-crust-co": ["15% off on foodpanda", "Snacks"], "fp-nothing-but-fries": ["15% off on foodpanda", "Fries and snacks"], "grand-sultan-winter": ["Special rate + free breakfast", "Winter Escape stays until 31 Jan"], "illiyeen-yearend": ["Up to 70% off", "Panjabis and thobes"], "infinity-40-50": ["Flat 40% to 50% off", "Sale items for the whole family"], "gentlepark-30": ["30% off", "Winter wear, online only"], "deen-winterfest": ["Up to 50% off", "Winter Fest jackets, denim and polos"], "twelve-40": ["40% off", "Selected winter styles"], "lotto-40": ["Up to 40% off", "Shoes and slides"], "dorjibari-50": ["50% off fragrances", "Plus New Year Sale"], "kaykraft-20": ["About 20% off", "Sarees, kameez and panjabis"], "ecstasy-12": ["12% off", "New arrival winter wear"], "sayeman-nye": ["NYE package from Tk 37,800", "2 persons, 2 nights + gala dinner"], "techland-flash": ["Save up to Tk 6,600", "TVs, SSDs, heaters, air fryers"], "sumash-flash": ["Save up to Tk 25,501", "Phones, laptops and earbuds"], "potaka-deals": ["Up to 42% off", "PC parts and monitors"], "rokomari-clearance": ["Up to 70% off", "Clearance Sale, ends soon"], "shajgoj-bogo": ["Buy 1 Get 1", "Beauty and personal care"], "lazz-hot": ["Up to 20% off", "Supplements and health devices"], "ghorer-winter": ["Up to 14% off", "Gurr, honey, ghee and dates"], "khaas-honey": ["Save up to Tk 980", "Honey combos"], "seapearl-nye": ["NYE packages from Tk 3,000", "DJ night or gala dinner for 2"], "ocean-paradise-nye": ["NYE stay from Tk 17,500", "1 or 2 night packages"], "kacchibhai-foodi50": ["50% off on Foodi", "Code KB50, up to Tk 200 off"]};
+O.forEach(o=>{const x=X[o.id]||[o.pre+" "+o.big+" "+o.u,o.t];o.disc=x[0];o.p=x[1]});
+/* Logo files: put a PNG in logos/ named by brand slug (e.g. logos/aarong.png) and list the slug here. */
+const LOGOS={"apex":"ck-logo-apex.png","bata":"ck-logo-bata.png","cat-s-eye":"ck-logo-catseye.webp","fabrilife":"ck-logo-fabrilife.svg","daraz":"ck-logo-daraz.webp","arogga":"ck-logo-arogga.webp","medeasy":"ck-logo-medeasy.webp","othoba":"ck-logo-othoba.webp","gadget-and-gear":"ck-logo-gadgetandgear.webp","apple-gadgets":"ck-logo-applegadgets.webp","air-astra":"ck-logo-airastra.webp","novoair":"ck-logo-novoair.webp","illiyeen":"ck-logo-illiyeen.webp","sayeman-beach-resort":"ck-logo-sayeman.webp","wow-momo-foods":"ck-logo-wowmomo.webp","kacchi-bhai":"ck-logo-kacchibhai.webp"};
+
+const ICON={all:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',fashion:'<path d="M9 4 4 7l2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 0 1-6 0z"/>',grocery:'<path d="M4 9h16l-2 10H6zM9 9l3-5 3 5"/>',food:'<path d="M3 12h18a9 9 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',tech:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',travel:'<path d="M2 16l20-6-3-3-6 2-6-5-2 1 4 6-4 1-2-2-2 1z"/>',events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
+const AREAS={"Dhaka":["Gulshan","Banani","Baridhara","Uttara","Mirpur","Mohakhali","Niketon","Khilkhet","Badda","Cantonment","Kuril","Vatara","Adabor","Shewrapara","Agargaon","Kazipara","Darussalam","Kafrul","Uttarkhan","Pallabi","Nikunja","Bashundhara R/A","Tongi","Kakrail","Shyamoli","Dhamrai","Mohakhali DOHS","Rampura","Mirpur DOHS","Mirpur Cantonment","Shah Ali","Rayer Bazar","Farmgate","Kamalapur","Elephant Road","Lalmatia","Malibagh","Tejgaon","Sher-e-Bangla Nagar","Gabtoli","Rupnagar","Dhanmondi","Mohammadpur","Lalbagh","Kotwali","Shahbag","Armanitola","Shyampur","Demra","Laxmibazar","Gendaria","Wari","Sutrapur","Kamrangirchar","Kotwali Police Line","Bangshal","Chawkbazar","Nayabazar","Nababganj","Banglamotor","Fakirapool","Shantinagar","Moghbazar","Gulshan Model Town","Bashundhara","Mouchak","Siddheshwari","Jatrabari","Jurain","Dholpur","Posta","Dhaka Cantonment","Uttar Khan","Darus Salam","Airport","Rampura Bazar","Middle Badda","Banasree Block-C","North Badda","Postogola","Dakshinkhan","Nawabganj","Jhigatola","Pallabi Extension","Basabo","Merul Badda","Bashabo","Shantibagh","Basundhara Residential Area","Mohammadpur Housing","Green Road","Mohammadpur Krishi Market","Tikatuli","Basundhara R/A","Shantibagh R/A","Monipur","Baily Road","New Market","Hatirpool","Panthapath","Zigatola","Badda Link Road","South Mugda","Notun Bazar","Malibagh Chowdhurypara","Kadamtoli","Khilgaon","Shampur","Malibagh Rail Gate","Bongshal","Motijheel","Tanti Bazar","Nayatola","Khilgaon Taltola","Bijoynagar","Islampur","Kalabagan","Mirpur-1","Mirpur-2","Mirpur-6","Mirpur-7","Mirpur-10","Mirpur-11","Mirpur-12","Mirpur-13","Mirpur-14","Dohar","Keraniganj","Savar"],"Chattogram":["Agrabad","GEC Circle","Nasirabad","Khulshi","Panchlaish","Halishahar","Chawkbazar","Kotwali","Double Mooring","Bayezid","Pahartali","Chandgaon","Bakalia","Patenga","Akbar Shah","Sadarghat","Muradpur","Oxygen","Lalkhan Bazar","Wasa","Kazir Dewri","Jamal Khan","New Market","Bahaddarhat","EPZ","Anwara","Banshkhali","Boalkhali","Chandanaish","Fatikchhari","Hathazari","Lohagara","Mirsharai","Patiya","Rangunia","Raozan","Sandwip","Satkania","Sitakunda"],"Sylhet":["Zindabazar","Amberkhana","Upashahar","Shibganj","Chowhatta","Subidbazar","Bondor Bazar","Tilagor","Mirabazar","Shahjalal Upashahar","Sylhet Sadar","Beanibazar","Bishwanath","Dakshin Surma","Balaganj","Companiganj","Fenchuganj","Golapganj","Gowainghat","Jointapur","Kanaighat","Zakiganj","Nobigonj"],"Khulna":["Sonadanga","Boyra","Khalishpur","Daulatpur","Khan Jahan Ali","Shibbari","Nirala","Gollamari","Terokhada","Batiaghata","Dacope","Dumuria","Dighalia","Koyra","Paikgachha","Phultala","Rupsa"],"Rajshahi":["Shaheb Bazar","Uposhohor","Kazla","Binodpur","Motihar","Boalia","Rajpara","Shah Makhdum","Laxmipur","Bagha","Bagmara","Charghat","Durgapur","Godagari","Mohanpur","Paba","Puthia","Tanore"],"Barishal":["Muladi","Babuganj","Agailjhara","Barisal Sadar","Bakerganj","Banaripara","Gaurnadi","Hizla","Mehendiganj","Wazirpur"],"Rangpur":["Badarganj","Mithapukur","Gangachara","Kaunia","Rangpur Sadar","Pirgachha","Pirganj","Taraganj"],"Mymensingh":["Bhaluka","Trishal","Haluaghat","Muktagachha","Dhobaura","Fulbaria","Gaffargaon","Gauripur","Ishwarganj","Mymensingh Sadar","Nandail","Phulpur"],"Gazipur":["Gazipur Sadar","Kaliakior","Kapasia","Sripur","Kaliganj","Tongi"],"Narayanganj":["Araihazar","Sonargaon","Bandar","Narayanganj Sadar","Rupganj","Siddhirganj"],"Cumilla":["Barura","Brahmanpara","Burichong","Chandina","Chauddagram","Daudkandi","Debidwar","Homna","Comilla Sadar","Laksam","Monohorgonj","Meghna","Muradnagar","Nangalkot","Comilla Sadar South","Titas"],"Cox's Bazar":["Chakaria","Cox's Bazar Sadar","Kutubdia","Maheshkhali","Ramu","Teknaf","Ukhia","Pekua","Eidgaon"],"Bagerhat":["Bagerhat Sadar","Chitalmari","Fakirhat","Kachua","Mollahat","Mongla","Morrelganj","Rampal","Sarankhola"],"Bandarban":["Bandarban Sadar","Thanchi","Lama","Naikhongchhari","Ali kadam","Rowangchhari","Ruma"],"Barguna":["Amtali","Bamna","Barguna Sadar","Betagi","Patharghata","Taltali"],"Bhola":["Bhola Sadar","Burhanuddin","Char Fasson","Daulatkhan","Lalmohan","Manpura","Tazumuddin"],"Bogura":["Adamdighi","Bogra Sadar","Sherpur","Dhunat","Dhupchanchia","Gabtali","Kahaloo","Nandigram","Sahajanpur","Sariakandi","Shibganj","Sonatala"],"Brahmanbaria":["Brahmanbaria Sadar","Ashuganj","Nasirnagar","Nabinagar","Sarail","Shahbazpur Town","Kasba","Akhaura","Bancharampur","Bijoynagar"],"Chandpur":["Chandpur Sadar","Faridganj","Haimchar","Haziganj","Kachua","Matlab Uttar","Matlab Dakkhin","Shahrasti"],"Chuadanga":["Damurhuda","Chuadanga Sadar","Jibannagar","Alamdanga"],"Dinajpur":["Birampur","Birganj","Biral","Bochaganj","Chirirbandar","Phulbari","Ghoraghat","Hakimpur","Kaharole","Khansama","Dinajpur Sadar","Nawabganj","Parbatipur"],"Faridpur":["Faridpur Sadar","Boalmari","Alfadanga","Madhukhali","Bhanga","Nagarkanda","Charbhadrasan","Sadarpur","Shaltha"],"Feni":["Feni Sadar","Chagalnaiya","Daganbhyan","Parshuram","Fhulgazi","Sonagazi"],"Gaibandha":["Fulchhari","Gaibandha Sadar","Gobindaganj","Palashbari","Sadullapur","Saghata","Sundarganj"],"Gopalganj":["Gopalganj Sadar","Kashiani","Kotalipara","Muksudpur","Tungipara"],"Habiganj":["Ajmiriganj","Baniachang","Bahubal","Chunarughat","Habiganj Sadar","Lakhai","Madhabpur","Nabiganj","Shayestaganj"],"Jamalpur":["Dewanganj","Baksiganj","Islampur","Jamalpur Sadar","Madarganj","Melandaha","Sarishabari","Narundi Police I.C"],"Jashore":["Abhaynagar","Keshabpur","Bagherpara","Jessore Sadar","Chaugachha","Manirampur","Jhikargachha","Sharsha"],"Jhalokati":["Jhalokati Sadar","Kathalia","Nalchity","Rajapur"],"Jhenaidah":["Jhenaidah Sadar","Maheshpur","Kaliganj","Kotchandpur","Shailkupa","Harinakunda"],"Joypurhat":["Joypurhat Sadar","Akkelpur","Kalai","Khetlal","Panchbibi"],"Khagrachari":["Dighinala","Khagrachhari","Lakshmichhari","Mahalchhari","Manikchhari","Matiranga","Panchhari","Ramgarh"],"Kishoreganj":["Astagram","Bajitpur","Bhairab","Hossainpur","Itna","Karimganj","Katiadi","Kishoreganj Sadar","Kuliarchar","Mithamain","Nikli","Pakundia","Tarail"],"Kurigram":["Kurigram Sadar","Nageshwari","Bhurungamari","Phulbari","Rajarhat","Ulipur","Chilmari","Rowmari","Char Rajibpur"],"Kushtia":["Kushtia Sadar","Kumarkhali","Daulatpur","Mirpur","Bheramara","Khoksa"],"Lakshmipur":["Lakshmipur Sadar","Raipur","Ramganj","Ramgati","Komol Nagar"],"Lalmonirhat":["Lalmanirhat Sadar","Aditmari","Kaliganj","Hatibandha","Patgram"],"Madaripur":["Madaripur Sadar","Kalkini","Rajoir","Shibchar","Dasar"],"Magura":["Magura Sadar","Mohammadpur","Shalikha","Sreepur"],"Manikganj":["Manikganj Sadar","Singair","Shibalaya","Saturia","Harirampur","Ghior","Daulatpur"],"Maulvibazar":["Moulvibazar Sadar","Barlekha","Juri","Kamalganj","Kulaura","Rajnagar","Sreemangal"],"Meherpur":["Gangni","Mujib Nagar","Meherpur Sadar"],"Munshiganj":["Lohajang","Sreenagar","Munshiganj Sadar","Sirajdikhan","Tongibari","Gazaria"],"Naogaon":["Naogaon Sadar","Mohadevpur","Manda","Niamatpur","Atrai","Raninagar","Patnitala","Dhamoirhat","Sapahar","Porsha","Badalgachhi"],"Narail":["Narail Sadar","Lohagara","Kalia"],"Narsingdi":["Belabo","Monohardi","Narsingdi Sadar","Palash","Raipura, Narsingdi","Shibpur"],"Natore":["Natore Sadar","Baraigram","Bagatipara","Lalpur"],"Nawabganj":["Bholahat","Gomastapur","Nachole","Nawabganj Sadar","Shibganj"],"Netrokona":["Kendua","Atpara","Barhatta","Durgapur","Kalmakanda","Madan","Mohanganj","Netrokona Sadar","Purbadhala","Khaliajuri"],"Nilphamari":["Nilphamari Sadar","Saidpur","Jaldhaka","Kishoreganj","Domar","Dimla"],"Noakhali":["Noakhali Sadar","Begumganj","Chatkhil","Companyganj","Shenbag","Hatia","Kobirhat","Sonaimuri","Suborno Char"],"Pabna":["Atgharia","Bera","Bhangura","Chatmohar","Faridpur","Ishwardi","Pabna Sadar","Santhia","Sujanagar"],"Panchagarh":["Panchagarh Sadar","Debiganj","Boda","Atwari","Tetulia"],"Patuakhali":["Bauphal","Dashmina","Galachipa","Kalapara","Mirzaganj","Patuakhali Sadar","Dumki","Rangabali"],"Pirojpur":["Bhandaria","Kaukhali","Mathbaria","Nazirpur","Nesarabad","Pirojpur Sadar","Zianagar"],"Rajbari":["Baliakandi","Goalandaghat","Pangsha","Kalukhali","Rajbari Sadar"],"Rangamati":["Rangamati Sadar","Belaichhari","Bagaichhari","Barkal","Juraichhari","Rajasthali","Kaptai","Langadu","Nannerchar","Kaukhali"],"Satkhira":["Satkhira Sadar","Assasuni","Debhata","Tala","Kalaroa","Kaliganj","Shyamnagar"],"Shariatpur":["Shariatpur Sadar","Damudya","Naria","Jajira","Bhedarganj","Gosairhat"],"Sherpur":["Jhenaigati","Nakla","Nalitabari","Sherpur Sadar","Sreebardi"],"Sirajgonj":["Sirajganj Sadar","Belkuchi","Chauhali","Kamarkhanda","Kazipur","Raiganj","Shahjadpur","Tarash","Ullahpara"],"Sunamganj":["Bishwamvarpur","Chhatak","Derai","Dharampasha","Dowarabazar","Jagannathpur","Jamalganj","Sulla","Sunamganj Sadar","Shanthiganj","Tahirpur","Madhyanagar"],"Tangail":["Tangail Sadar","Sakhipur","Basail","Madhupur","Ghatail","Kalihati","Nagarpur","Mirzapur","Gopalpur","Delduar","Bhuapur","Dhanbari"],"Thakurgaon":["Thakurgaon Sadar","Pirganj","Baliadangi","Haripur","Ranisankail"]};
+const CBN={"Dhaka":"ঢাকা","Faridpur":"ফরিদপুর","Gazipur":"গাজীপুর","Gopalganj":"গোপালগঞ্জ","Jamalpur":"জামালপুর","Kishoreganj":"কিশোরগঞ্জ","Madaripur":"মাদারীপুর","Manikganj":"মানিকগঞ্জ","Munshiganj":"মুন্সিগঞ্জ","Mymensingh":"ময়মনসিংহ","Narayanganj":"নারায়াণগঞ্জ","Narsingdi":"নরসিংদী","Netrokona":"নেত্রকোণা","Rajbari":"রাজবাড়ি","Shariatpur":"শরীয়তপুর","Sherpur":"শেরপুর","Tangail":"টাঙ্গাইল","Bogura":"বগুড়া","Joypurhat":"জয়পুরহাট","Naogaon":"নওগাঁ","Natore":"নাটোর","Nawabganj":"নবাবগঞ্জ","Pabna":"পাবনা","Rajshahi":"রাজশাহী","Sirajgonj":"সিরাজগঞ্জ","Dinajpur":"দিনাজপুর","Gaibandha":"গাইবান্ধা","Kurigram":"কুড়িগ্রাম","Lalmonirhat":"লালমনিরহাট","Nilphamari":"নীলফামারী","Panchagarh":"পঞ্চগড়","Rangpur":"রংপুর","Thakurgaon":"ঠাকুরগাঁও","Barguna":"বরগুনা","Barishal":"বরিশাল","Bhola":"ভোলা","Jhalokati":"ঝালকাঠি","Patuakhali":"পটুয়াখালী","Pirojpur":"পিরোজপুর","Bandarban":"বান্দরবান","Brahmanbaria":"ব্রাহ্মণবাড়িয়া","Chandpur":"চাঁদপুর","Chattogram":"চট্টগ্রাম","Cumilla":"কুমিল্লা","Cox's Bazar":"কক্স বাজার","Feni":"ফেনী","Khagrachari":"খাগড়াছড়ি","Lakshmipur":"লক্ষ্মীপুর","Noakhali":"নোয়াখালী","Rangamati":"রাঙ্গামাটি","Habiganj":"হবিগঞ্জ","Maulvibazar":"মৌলভীবাজার","Sunamganj":"সুনামগঞ্জ","Sylhet":"সিলেট","Bagerhat":"বাগেরহাট","Chuadanga":"চুয়াডাঙ্গা","Jashore":"যশোর","Jhenaidah":"ঝিনাইদহ","Khulna":"খুলনা","Kushtia":"কুষ্টিয়া","Magura":"মাগুরা","Meherpur":"মেহেরপুর","Narail":"নড়াইল","Satkhira":"সাতক্ষীরা"};
+const ABN={"Gulshan":"গুলশান","Banani":"বনানী","Baridhara":"বারিধারা","Uttara":"উত্তরা","Mirpur":"মিরপুর","Mohakhali":"মহাখালী","Niketon":"নিকেতন","Khilkhet":"খিলক্ষেত","Badda":"বাড্ডা","Cantonment":"ক্যান্টনমেন্ট","Kuril":"কুড়িল","Vatara":"ভাটারা","Adabor":"আদাবর","Shewrapara":"শেওড়াপাড়া","Agargaon":"আগারগাঁও","Kazipara":"কাজীপাড়া","Darussalam":"দারুসসালাম","Kafrul":"কাফরুল","Uttarkhan":"উত্তরখান","Pallabi":"পল্লবী","Nikunja":"নিকুঞ্জ","Bashundhara R/A":"বসুন্ধরা রেজিডেন্সিয়াল এলাকা","Tongi":"টঙ্গি","Kakrail":"কাকরাইল","Shyamoli":"শ্যামলী","Dhamrai":"ধামরাই","Mohakhali DOHS":"মহাখালী ডিওএইচএস","Rampura":"রামপুরা","Mirpur DOHS":"মিরপুর ডিওএইচএস","Mirpur Cantonment":"মিরপুর ক্যান্টনমেন্ট","Shah Ali":"শাহ আলী","Rayer Bazar":"রায়ের বাজার","Farmgate":"ফার্মগেট","Kamalapur":"কমলাপুর","Elephant Road":"হাতিরঝিল","Lalmatia":"লালমাটিয়া","Malibagh":"মালিবাগ","Tejgaon":"তেজগাঁও","Sher-e-Bangla Nagar":"শের-ই-বাংলা নগর","Gabtoli":"গাবতলী","Rupnagar":"রূপনগর","Dhanmondi":"ধানমন্ডি","Mohammadpur":"মোহাম্মাদপুর","Lalbagh":"লালবাগ","Kotwali":"কোতওয়ালী","Shahbag":"শাহবাগ","Armanitola":"আরমানিটোলা","Shyampur":"শ্যামপুর","Demra":"ডেমরা","Laxmibazar":"লক্ষ্মীবাজার","Gendaria":"গেন্ডারিয়া","Wari":"ওয়ারী","Sutrapur":"সুত্রাপুর","Kamrangirchar":"কামরাঙ্গীরচর","Kotwali Police Line":"কোতওয়ালী পুলিশ লাইন","Bangshal":"বংশাল","Chawkbazar":"চকবাজার","Nayabazar":"নয়াবাজার","Nababganj":"নবাবগঞ্জ","Banglamotor":"বাংলামটর","Fakirapool":"ফকিরাপুল","Shantinagar":"শান্তিনগর","Moghbazar":"মগবাজার","Gulshan Model Town":"গুলশান মডেল টাউন","Bashundhara":"বসুন্ধরা","Mouchak":"মৌচাক","Siddheshwari":"সিদ্ধেশ্বরী","Jatrabari":"যাত্রাবাড়ি","Jurain":"জুরাইন","Dholpur":"ধলপুর","Posta":"পোস্টা","Dhaka Cantonment":"ঢাকা ক্যান্টনমেন্ট","Uttar Khan":"উত্তর খান","Darus Salam":"দারুস সালাম","Airport":"এয়ারপোর্ট","Rampura Bazar":"রামপুরা বাজার","Middle Badda":"মধ্য বড্ডা","Banasree Block-C":"বনশ্রী ব্লক-সি","North Badda":"উত্তর বড্ডা","Postogola":"পোস্তগোলা","Dakshinkhan":"দক্ষিণখান","Nawabganj":"নবাবগঞ্জ","Jhigatola":"ঝিগাতলা","Pallabi Extension":"পল্লবী এক্সটেনশন","Basabo":"বাসাবো","Merul Badda":"মেরুল বড্ডা","Bashabo":"বাসাবো","Shantibagh":"শান্তিবাগ","Basundhara Residential Area":"বসুন্ধরা রেজিডেনশিয়াল এলাকা","Mohammadpur Housing":"মোহাম্মদপুর হাউজিং","Green Road":"গ্রিন রোড","Mohammadpur Krishi Market":"মোহাম্মদপুর কৃষি মার্কেট","Tikatuli":"টিকাটুলি","Basundhara R/A":"বসুন্ধরা আর/এ","Shantibagh R/A":"শান্তিবাগ আর/এ","Monipur":"মনিপুর","Baily Road":"বেইলি রোড","New Market":"নিউমার্কেট","Hatirpool":"হাতিরপুল","Panthapath":"পান্থপথ","Zigatola":"জিগাতোলা","Badda Link Road":"বড্ডা লিংক রোড","South Mugda":"দক্ষিন মুগদা","Notun Bazar":"নতুন বাজার","Malibagh Chowdhurypara":"মালিবাগ চৌধুরীপাড়া","Kadamtoli":"কাদমতলী","Khilgaon":"খিলগাঁও","Shampur":"শ্যামপুর","Malibagh Rail Gate":"মালিবাগ রেলগেট","Bongshal":"বংশাল","Motijheel":"মতিঝিল","Tanti Bazar":"তান্তি বাজার","Nayatola":"নয়াটলা","Khilgaon Taltola":"খিলগাঁও তালতলা","Bijoynagar":"বিজয় নগর","Islampur":"ইসলামপুর","Kalabagan":"কলাবাগান","Mirpur-1":"মিরপুর-১","Mirpur-2":"মিরপুর-২","Mirpur-6":"মিরপুর-৬","Mirpur-7":"মিরপুর-৭","Mirpur-10":"মিরপুর-১০","Mirpur-11":"মিরপুর-১১","Mirpur-12":"মিরপুর-১২","Mirpur-13":"মিরপুর-১৩","Mirpur-14":"মিরপুর-১৪","Amtali":"আমতলী","Bamna":"বামনা","Barguna Sadar":"বরগুনা সদর","Betagi":"বেতাগি","Patharghata":"পাথরঘাটা","Taltali":"তালতলী","Muladi":"মুলাদি","Babuganj":"বাবুগঞ্জ","Agailjhara":"আগাইলঝরা","Barisal Sadar":"বরিশাল সদর","Bakerganj":"বাকেরগঞ্জ","Banaripara":"বানাড়িপারা","Gaurnadi":"গৌরনদী","Hizla":"হিজলা","Mehendiganj":"মেহেদিগঞ্জ ","Wazirpur":"ওয়াজিরপুর","Bhola Sadar":"ভোলা সদর","Burhanuddin":"বুরহানউদ্দিন","Char Fasson":"চর ফ্যাশন","Daulatkhan":"দৌলতখান","Lalmohan":"লালমোহন","Manpura":"মনপুরা","Tazumuddin":"তাজুমুদ্দিন","Jhalokati Sadar":"ঝালকাঠি সদর","Kathalia":"কাঁঠালিয়া","Nalchity":"নালচিতি","Rajapur":"রাজাপুর","Bauphal":"বাউফল","Dashmina":"দশমিনা","Galachipa":"গলাচিপা","Kalapara":"কালাপারা","Mirzaganj":"মির্জাগঞ্জ ","Patuakhali Sadar":"পটুয়াখালী সদর","Dumki":"ডুমকি","Rangabali":"রাঙ্গাবালি","Bhandaria":"ভ্যান্ডারিয়া","Kaukhali":"কাউখালি","Mathbaria":"মাঠবাড়িয়া","Nazirpur":"নাজিরপুর","Nesarabad":"নেসারাবাদ","Pirojpur Sadar":"পিরোজপুর সদর","Zianagar":"জিয়ানগর","Bandarban Sadar":"বান্দরবন সদর","Thanchi":"থানচি","Lama":"লামা","Naikhongchhari":"নাইখংছড়ি ","Ali kadam":"আলী কদম","Rowangchhari":"রউয়াংছড়ি ","Ruma":"রুমা","Brahmanbaria Sadar":"ব্রাহ্মণবাড়িয়া সদর","Ashuganj":"আশুগঞ্জ","Nasirnagar":"নাসির নগর","Nabinagar":"নবীনগর","Sarail":"সরাইল","Shahbazpur Town":"শাহবাজপুর টাউন","Kasba":"কসবা","Akhaura":"আখাউরা","Bancharampur":"বাঞ্ছারামপুর","Chandpur Sadar":"চাঁদপুর সদর","Faridganj":"ফরিদগঞ্জ","Haimchar":"হাইমচর","Haziganj":"হাজীগঞ্জ","Kachua":"কচুয়া","Matlab Uttar":"মতলব উত্তর","Matlab Dakkhin":"মতলব দক্ষিণ","Shahrasti":"শাহরাস্তি","Anwara":"আনোয়ারা","Banshkhali":"বাশখালি","Boalkhali":"বোয়ালখালি","Chandanaish":"চন্দনাইশ","Fatikchhari":"ফটিকছড়ি","Hathazari":"হাঠহাজারী","Lohagara":"লোহাগাড়া","Mirsharai":"মিরসরাই","Patiya":"পটিয়া","Rangunia":"রাঙ্গুনিয়া","Raozan":"রাউজান","Sandwip":"সন্দ্বীপ","Satkania":"সাতকানিয়া","Sitakunda":"সীতাকুণ্ড","Barura":"বড়ুরা","Brahmanpara":"ব্রাহ্মণপাড়া","Burichong":"বুড়িচং","Chandina":"চান্দিনা","Chauddagram":"চৌদ্দগ্রাম","Daudkandi":"দাউদকান্দি","Debidwar":"দেবীদ্বার","Homna":"হোমনা","Comilla Sadar":"কুমিল্লা সদর","Laksam":"লাকসাম","Monohorgonj":"মনোহরগঞ্জ","Meghna":"মেঘনা","Muradnagar":"মুরাদনগর","Nangalkot":"নাঙ্গালকোট","Comilla Sadar South":"কুমিল্লা সদর দক্ষিণ","Titas":"তিতাস","Chakaria":"চকরিয়া","Cox's Bazar Sadar":"কক্স বাজার সদর","Kutubdia":"কুতুবদিয়া","Maheshkhali":"মহেশখালী","Ramu":"রামু","Teknaf":"টেকনাফ","Ukhia":"উখিয়া","Pekua":"পেকুয়া","Feni Sadar":"ফেনী সদর","Chagalnaiya":"ছাগল নাইয়া","Daganbhyan":"দাগানভিয়া","Parshuram":"পরশুরাম","Fhulgazi":"ফুলগাজি","Sonagazi":"সোনাগাজি","Dighinala":"দিঘিনালা ","Khagrachhari":"খাগড়াছড়ি","Lakshmichhari":"লক্ষ্মীছড়ি","Mahalchhari":"মহলছড়ি","Manikchhari":"মানিকছড়ি","Matiranga":"মাটিরাঙ্গা","Panchhari":"পানছড়ি","Ramgarh":"রামগড়","Lakshmipur Sadar":"লক্ষ্মীপুর সদর","Raipur":"রায়পুর","Ramganj":"রামগঞ্জ","Ramgati":"রামগতি","Komol Nagar":"কমল নগর","Noakhali Sadar":"নোয়াখালী সদর","Begumganj":"বেগমগঞ্জ","Chatkhil":"চাটখিল","Companyganj":"কোম্পানীগঞ্জ","Shenbag":"শেনবাগ","Hatia":"হাতিয়া","Kobirhat":"কবিরহাট ","Sonaimuri":"সোনাইমুরি","Suborno Char":"সুবর্ণ চর ","Rangamati Sadar":"রাঙ্গামাটি সদর","Belaichhari":"বেলাইছড়ি","Bagaichhari":"বাঘাইছড়ি","Barkal":"বরকল","Juraichhari":"জুরাইছড়ি","Rajasthali":"রাজাস্থলি","Kaptai":"কাপ্তাই","Langadu":"লাঙ্গাডু","Nannerchar":"নান্নেরচর ","Dohar":"দোহার","Keraniganj":"কেরানীগঞ্জ","Savar":"সাভার","Faridpur Sadar":"ফরিদপুর সদর","Boalmari":"বোয়ালমারী","Alfadanga":"আলফাডাঙ্গা","Madhukhali":"মধুখালি","Bhanga":"ভাঙ্গা","Nagarkanda":"নগরকান্ড","Charbhadrasan":"চরভদ্রাসন ","Sadarpur":"সদরপুর","Shaltha":"শালথা","Gazipur Sadar":"গাজীপুর সদর","Kaliakior":"কালিয়াকৈর","Kapasia":"কাপাসিয়া","Sripur":"শ্রীপুর","Kaliganj":"কালীগঞ্জ","Gopalganj Sadar":"গোপালগঞ্জ সদর","Kashiani":"কাশিয়ানি","Kotalipara":"কোটালিপাড়া","Muksudpur":"মুকসুদপুর","Tungipara":"টুঙ্গিপাড়া","Dewanganj":"দেওয়ানগঞ্জ","Baksiganj":"বকসিগঞ্জ","Jamalpur Sadar":"জামালপুর সদর","Madarganj":"মাদারগঞ্জ","Melandaha":"মেলানদাহা","Sarishabari":"সরিষাবাড়ি ","Narundi Police I.C":"নারুন্দি","Astagram":"অষ্টগ্রাম","Bajitpur":"বাজিতপুর","Bhairab":"ভৈরব","Hossainpur":"হোসেনপুর ","Itna":"ইটনা","Karimganj":"করিমগঞ্জ","Katiadi":"কতিয়াদি","Kishoreganj Sadar":"কিশোরগঞ্জ সদর","Kuliarchar":"কুলিয়ারচর","Mithamain":"মিঠামাইন","Nikli":"নিকলি","Pakundia":"পাকুন্ডা","Tarail":"তাড়াইল","Madaripur Sadar":"মাদারীপুর সদর","Kalkini":"কালকিনি","Rajoir":"রাজইর","Shibchar":"শিবচর","Manikganj Sadar":"মানিকগঞ্জ সদর","Singair":"সিঙ্গাইর","Shibalaya":"শিবালয়","Saturia":"সাটুরিয়া","Harirampur":"হরিরামপুর","Ghior":"ঘিওর","Daulatpur":"দৌলতপুর","Lohajang":"লোহাজং","Sreenagar":"শ্রীনগর","Munshiganj Sadar":"মুন্সিগঞ্জ সদর","Sirajdikhan":"সিরাজদিখান","Tongibari":"টঙ্গিবাড়ি","Gazaria":"গজারিয়া","Bhaluka":"ভালুকা","Trishal":"ত্রিশাল","Haluaghat":"হালুয়াঘাট","Muktagachha":"মুক্তাগাছা","Dhobaura":"ধবারুয়া","Fulbaria":"ফুলবাড়িয়া","Gaffargaon":"গফরগাঁও","Gauripur":"গৌরিপুর","Ishwarganj":"ঈশ্বরগঞ্জ","Mymensingh Sadar":"ময়মনসিং সদর","Nandail":"নন্দাইল","Phulpur":"ফুলপুর","Araihazar":"আড়াইহাজার","Sonargaon":"সোনারগাঁও","Bandar":"বান্দার","Narayanganj Sadar":"নারায়ানগঞ্জ সদর","Rupganj":"রূপগঞ্জ","Siddhirganj":"সিদ্ধিরগঞ্জ","Belabo":"বেলাবো","Monohardi":"মনোহরদি","Narsingdi Sadar":"নরসিংদী সদর","Palash":"পলাশ","Raipura, Narsingdi":"রায়পুর","Shibpur":"শিবপুর","Kendua":"কেন্দুয়া","Atpara":"আটপাড়া","Barhatta":"বরহাট্টা","Durgapur":"দুর্গাপুর","Kalmakanda":"কলমাকান্দা","Madan":"মদন","Mohanganj":"মোহনগঞ্জ","Netrokona Sadar":"নেত্রকোনা সদর","Purbadhala":"পূর্বধলা","Khaliajuri":"খালিয়াজুরি","Baliakandi":"বালিয়াকান্দি","Goalandaghat":"গোয়ালন্দ ঘাট","Pangsha":"পাংশা","Kalukhali":"কালুখালি","Rajbari Sadar":"রাজবাড়ি সদর","Shariatpur Sadar":"শরীয়তপুর সদর ","Damudya":"দামুদিয়া","Naria":"নড়িয়া","Jajira":"জাজিরা","Bhedarganj":"ভেদারগঞ্জ","Gosairhat":"গোসাইর হাট ","Jhenaigati":"ঝিনাইগাতি","Nakla":"নাকলা","Nalitabari":"নালিতাবাড়ি","Sherpur Sadar":"শেরপুর সদর","Sreebardi":"শ্রীবরদি","Tangail Sadar":"টাঙ্গাইল সদর","Sakhipur":"সখিপুর","Basail":"বসাইল","Madhupur":"মধুপুর","Ghatail":"ঘাটাইল","Kalihati":"কালিহাতি","Nagarpur":"নগরপুর","Mirzapur":"মির্জাপুর","Gopalpur":"গোপালপুর","Delduar":"দেলদুয়ার","Bhuapur":"ভুয়াপুর","Dhanbari":"ধানবাড়ি","Bagerhat Sadar":"বাগেরহাট সদর","Chitalmari":"চিতলমাড়ি","Fakirhat":"ফকিরহাট","Mollahat":"মোল্লাহাট ","Mongla":"মংলা","Morrelganj":"মরেলগঞ্জ","Rampal":"রামপাল","Sarankhola":"স্মরণখোলা","Damurhuda":"দামুরহুদা","Chuadanga Sadar":"চুয়াডাঙ্গা সদর","Jibannagar":"জীবন নগর ","Alamdanga":"আলমডাঙ্গা","Abhaynagar":"অভয়নগর","Keshabpur":"কেশবপুর","Bagherpara":"বাঘের পাড়া ","Jessore Sadar":"যশোর সদর","Chaugachha":"চৌগাছা","Manirampur":"মনিরামপুর ","Jhikargachha":"ঝিকরগাছা","Sharsha":"সারশা","Jhenaidah Sadar":"ঝিনাইদহ সদর","Maheshpur":"মহেশপুর","Kotchandpur":"কোট চাঁদপুর ","Shailkupa":"শৈলকুপা","Harinakunda":"হাড়িনাকুন্দা","Terokhada":"তেরোখাদা","Batiaghata":"বাটিয়াঘাটা ","Dacope":"ডাকপে","Dumuria":"ডুমুরিয়া","Dighalia":"দিঘলিয়া","Koyra":"কয়ড়া","Paikgachha":"পাইকগাছা","Phultala":"ফুলতলা","Rupsa":"রূপসা","Kushtia Sadar":"কুষ্টিয়া সদর","Kumarkhali":"কুমারখালি","Bheramara":"ভেরামারা","Khoksa":"খোকসা","Magura Sadar":"মাগুরা সদর","Shalikha":"শালিখা","Sreepur":"শ্রীপুর","Gangni":"গাংনী","Mujib Nagar":"মুজিব নগর","Meherpur Sadar":"মেহেরপুর সদর","Narail Sadar":"নড়াইল সদর","Kalia":"কালিয়া","Satkhira Sadar":"সাতক্ষীরা সদর","Assasuni":"আসসাশুনি ","Debhata":"দেভাটা","Tala":"তালা","Kalaroa":"কলরোয়া","Shyamnagar":"শ্যামনগর","Adamdighi":"আদমদিঘী","Bogra Sadar":"বগুড়া সদর","Sherpur":"শেরপুর","Dhunat":"ধুনট","Dhupchanchia":"দুপচাচিয়া","Gabtali":"গাবতলি","Kahaloo":"কাহালু","Nandigram":"নন্দিগ্রাম","Sahajanpur":"শাহজাহানপুর","Sariakandi":"সারিয়াকান্দি","Shibganj":"শিবগঞ্জ","Sonatala":"সোনাতলা","Joypurhat Sadar":"জয়পুরহাট সদর","Akkelpur":"আক্কেলপুর","Kalai":"কালাই","Khetlal":"খেতলাল","Panchbibi":"পাঁচবিবি","Naogaon Sadar":"নওগাঁ সদর","Mohadevpur":"মহাদেবপুর","Manda":"মান্দা","Niamatpur":"নিয়ামতপুর","Atrai":"আত্রাই","Raninagar":"রাণীনগর","Patnitala":"পত্নীতলা","Dhamoirhat":"ধামইরহাট ","Sapahar":"সাপাহার","Porsha":"পোরশা","Badalgachhi":"বদলগাছি","Natore Sadar":"নাটোর সদর","Baraigram":"বড়াইগ্রাম","Bagatipara":"বাগাতিপাড়া","Lalpur":"লালপুর","Bholahat":"ভোলাহাট","Gomastapur":"গোমস্তাপুর","Nachole":"নাচোল","Nawabganj Sadar":"নবাবগঞ্জ সদর","Atgharia":"আটঘরিয়া","Bera":"বেড়া","Bhangura":"ভাঙ্গুরা","Chatmohar":"চাটমোহর","Faridpur":"ফরিদপুর","Ishwardi":"ঈশ্বরদী","Pabna Sadar":"পাবনা সদর","Santhia":"সাথিয়া","Sujanagar":"সুজানগর","Bagha":"বাঘা","Bagmara":"বাগমারা","Charghat":"চারঘাট","Godagari":"গোদাগারি","Mohanpur":"মোহনপুর","Paba":"পবা","Puthia":"পুঠিয়া","Tanore":"তানোর","Sirajganj Sadar":"সিরাজগঞ্জ সদর","Belkuchi":"বেলকুচি","Chauhali":"চৌহালি","Kamarkhanda":"কামারখান্দা","Kazipur":"কাজীপুর","Raiganj":"রায়গঞ্জ","Shahjadpur":"শাহজাদপুর","Tarash":"তারাশ","Ullahpara":"উল্লাপাড়া","Birampur":"বিরামপুর","Birganj":"বীরগঞ্জ","Biral":"বিড়াল","Bochaganj":"বোচাগঞ্জ","Chirirbandar":"চিরিরবন্দর","Phulbari":"ফুলবাড়ি","Ghoraghat":"ঘোড়াঘাট","Hakimpur":"হাকিমপুর","Kaharole":"কাহারোল","Khansama":"খানসামা","Dinajpur Sadar":"দিনাজপুর সদর","Parbatipur":"পার্বতীপুর","Fulchhari":"ফুলছড়ি","Gaibandha Sadar":"গাইবান্ধা সদর","Gobindaganj":"গোবিন্দগঞ্জ","Palashbari":"পলাশবাড়ী","Sadullapur":"সাদুল্যাপুর","Saghata":"সাঘাটা","Sundarganj":"সুন্দরগঞ্জ","Kurigram Sadar":"কুড়িগ্রাম সদর","Nageshwari":"নাগেশ্বরী","Bhurungamari":"ভুরুঙ্গামারি","Rajarhat":"রাজারহাট","Ulipur":"উলিপুর","Chilmari":"চিলমারি","Rowmari":"রউমারি","Char Rajibpur":"চর রাজিবপুর","Lalmanirhat Sadar":"লালমনিরহাট সদর","Aditmari":"আদিতমারি","Hatibandha":"হাতিবান্ধা","Patgram":"পাটগ্রাম","Nilphamari Sadar":"নীলফামারী সদর","Saidpur":"সৈয়দপুর","Jaldhaka":"জলঢাকা","Kishoreganj":"কিশোরগঞ্জ","Domar":"ডোমার","Dimla":"ডিমলা","Panchagarh Sadar":"পঞ্চগড় সদর","Debiganj":"দেবীগঞ্জ","Boda":"বোদা","Atwari":"আটোয়ারি","Tetulia":"তেঁতুলিয়া","Badarganj":"বদরগঞ্জ","Mithapukur":"মিঠাপুকুর","Gangachara":"গঙ্গাচরা","Kaunia":"কাউনিয়া","Rangpur Sadar":"রংপুর সদর","Pirgachha":"পীরগাছা","Pirganj":"পীরগঞ্জ","Taraganj":"তারাগঞ্জ","Thakurgaon Sadar":"ঠাকুরগাঁও সদর","Baliadangi":"বালিয়াডাঙ্গি","Haripur":"হরিপুর","Ranisankail":"রাণীশংকৈল","Ajmiriganj":"আজমিরিগঞ্জ","Baniachang":"বানিয়াচং","Bahubal":"বাহুবল","Chunarughat":"চুনারুঘাট","Habiganj Sadar":"হবিগঞ্জ সদর","Lakhai":"লাখাই","Madhabpur":"মাধবপুর","Nabiganj":"নবীগঞ্জ","Shayestaganj":"শায়েস্তাগঞ্জ","Moulvibazar Sadar":"মৌলভীবাজার","Barlekha":"বড়লেখা","Juri":"জুড়ি","Kamalganj":"কামালগঞ্জ","Kulaura":"কুলাউরা","Rajnagar":"রাজনগর","Sreemangal":"শ্রীমঙ্গল","Bishwamvarpur":"বিসশম্ভারপুর","Chhatak":"ছাতক","Derai":"দেড়াই","Dharampasha":"ধরমপাশা","Dowarabazar":"দোয়ারাবাজার","Jagannathpur":"জগন্নাথপুর","Jamalganj":"জামালগঞ্জ","Sulla":"সুল্লা","Sunamganj Sadar":"সুনামগঞ্জ সদর","Shanthiganj":"শান্তিগঞ্জ","Tahirpur":"তাহিরপুর","Sylhet Sadar":"সিলেট সদর","Beanibazar":"বেয়ানিবাজার","Bishwanath":"বিশ্বনাথ","Dakshin Surma":"দক্ষিণ সুরমা","Balaganj":"বালাগঞ্জ","Companiganj":"কোম্পানিগঞ্জ","Fenchuganj":"ফেঞ্চুগঞ্জ","Golapganj":"গোলাপগঞ্জ","Gowainghat":"গোয়াইনঘাট","Jointapur":"জৈন্তাপুর","Kanaighat":"কানাইঘাট","Zakiganj":"জাকিগঞ্জ","Nobigonj":"নবীগঞ্জ","Eidgaon":"ঈদগাঁও","Madhyanagar":"মধ্যনগর","Dasar":"দশর"};
+
+const slug=s=>s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const B={};
+O.forEach(o=>{const k=slug(o.b);(B[k]=B[k]||{n:o.b,c:o.c,url:o.url,o:[]}).o.push(o)});
+MORE.forEach(([n,c])=>{const k=slug(n);if(!B[k])B[k]={n,c,o:[]}});
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const catName=c=>(CATS.find(x=>x[0]===c)||[,""])[1];
+const day=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const diff=s=>Math.round((day(s)-today())/864e5);
+const fmt=s=>day(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const live=o=>!o.end||diff(o.end)>=0;
+function when(o){
+  if(o.start&&diff(o.start)>0){const n=diff(o.start);return{t:n===1?"Starts tomorrow":"Starts in "+n+" days",k:"soon"}}
+  if(!o.end)return{t:"End date not stated",k:""};
+  const n=diff(o.end);
+  if(n===0)return{t:"Ends today",k:"hot"};
+  if(n===1)return{t:"Ends tomorrow",k:"hot"};
+  return{t:n+" days left",k:n<=7?"soon":""};
+}
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let saved=new Set(get("ck-saved",[]));
+const S={cat:"all",q:"",sort:"top",loc:get("ck-loc",null)};
+const store=()=>{put("ck-saved",[...saved])};
+const heart='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const PAL=[["#e81b44","#fff"],["#1f6feb","#fff"],["#0f9d58","#fff"],["#ff7a00","#fff"],["#7b3fe4","#fff"],["#111111","#fff"],["#00a3a3","#fff"],["#d63384","#fff"],["#f4b400","#111"],["#5b4636","#fff"]];
+const pal=n=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+const abbr=n=>{const w=n.replace(/[^A-Za-z0-9& ]/g,"").split(/\s+/).filter(x=>x&&x!=="&");return (w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase()};
+const logo=n=>{const k=slug(n);if(LOGOS[k])return `<img src="${LOGOS[k]}" alt="${esc(n)} logo">`;const [bg,fg]=pal(n);return `<span class="lg" style="--lb:${bg};--lf:${fg}"><i>${esc(abbr(n))}</i><span>${esc(n)}</span></span>`};
+const LBG={"daraz":"#f85606","apple-gadgets":"#1a1a1a"};
+const PHOTO={"wow-momo-foods":1};
+const tile=o=>PHOTO[slug(o.b)]?`<div class="tile" style="background:url(${LOGOS[slug(o.b)]}) center/cover"></div>`:LOGOS[slug(o.b)]?`<div class="tile has-logo" ${LBG[slug(o.b)]?`style="background:${LBG[slug(o.b)]};box-shadow:none"`:""}>${logo(o.b)}</div>`:`<div class="tile" style="--tb:${pal(o.b)[0]}">${logo(o.b)}</div>`;
+function card(o){
+  const w=when(o);
+  return `<div class="card"><a href="#offer-${esc(o.id)}">${tile(o)}</a><a class="info" href="#offer-${esc(o.id)}"><b>${esc(o.b)}${o.sample?'<span class="smp">Sample</span>':""}</b><span class="disc">${esc(o.disc)}</span><p>${esc(o.p)}</p><span class="end">End date: ${o.end?fmt(o.end):"Not stated"}${w.k?` <em class="${w.k}">${esc(w.t)}</em>`:""}</span></a></div>`;
+}
+const inCity=o=>!o.city||!S.loc||o.city===S.loc.city;
+function list(cat){
+  const q=S.q.trim().toLowerCase();const c=cat||S.cat;
+  let r=O.filter(live).filter(inCity).filter(o=>c==="all"||o.c===c).filter(o=>!q||(o.b+" "+o.t+" "+o.d+" "+catName(o.c)).toLowerCase().includes(q));
+  if(S.sort==="top")r.sort((a,b)=>b.score-a.score);
+  if(S.sort==="ending")r.sort((a,b)=>(a.end?diff(a.end):999)-(b.end?diff(b.end):999)||b.score-a.score);
+  if(S.sort==="az")r.sort((a,b)=>a.b.localeCompare(b.b));
+  return r;
+}
+const empty=m=>`<div class="empty"><b>${m||"No offers here yet"}</b>We add new offers every day. Know one we missed? <a href="#for-brands">Tell us</a></div>`;
+const grid=(r,m)=>r.length?`<div class="grid">${r.map(card).join("")}</div>`:empty(m);
+let rid=0;
+function row(title,r,link){
+  if(!r.length)return"";const id="r"+(rid++);
+  return `<section><div class="head"><h2>${esc(title)}<span>${r.length}</span></h2><div class="arrows">${link?`<a href="${link}">See all</a>`:""}${r.length>4?`<button class="arr" data-scroll="${id}" data-d="-1" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button><button class="arr" data-scroll="${id}" data-d="1" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></button>`:""}</div></div><div class="row" id="${id}">${r.map(card).join("")}</div></section>`;
+}
+const cats=()=>`<div class="cats" role="tablist">${CATS.map(([k,l])=>`<button class="cat ${S.cat===k?"on":""}" data-cat="${k}" role="tab" aria-selected="${S.cat===k}"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</svg></i>${esc(l.replace(" offers",""))}</button>`).join("")}</div>`;
+const place=()=>S.loc?`${S.loc.area?S.loc.area+", ":""}${S.loc.city}`:"Bangladesh";
+const hi=()=>S.loc?"Offers near "+place():"Offers across Bangladesh";
+const NATURE=`<svg viewBox="0 0 120 56" role="img" aria-label="Bangladesh river and paddy fields"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ffeedd"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4d8"/><stop offset="1" stop-color="#4b9fbf"/></linearGradient></defs><rect width="120" height="56" fill="url(#sky)"/><circle cx="88" cy="20" r="8" fill="#ff8a3d"/><path d="M0 30 Q30 22 60 28 T120 26 V56 H0Z" fill="#7dbf5a"/><path d="M0 36 Q40 30 80 35 T120 33 V56 H0Z" fill="#4f9d3a"/><path d="M0 44 Q50 38 120 43 V56 H0Z" fill="url(#riv)"/><path d="M44 46 h22 l-4 4 h-14z" fill="#5a3a22"/><path d="M54 46 v-9 l7 8z" fill="#f4e7d0"/><path d="M14 36 q1-10 3-16" stroke="#5a3a22" stroke-width="1.6" fill="none"/><path d="M17 20 q-7 0-10 4 q6-2 10-3 q-2 5-1 9 q2-5 2-9 q5 2 8 6 q-2-5-8-7 q6-3 11-1 q-5-3-12 1z" fill="#2f7a2a"/><path d="M100 34 q1-8 2-12" stroke="#5a3a22" stroke-width="1.4" fill="none"/><path d="M102 22 q-6 0-8 3 q5-2 8-2 q-1 4 0 7 q1-4 1-7 q4 1 6 4 q-1-4-6-5 q5-2 9 0 q-4-3-10 0z" fill="#2f7a2a"/></svg>`;
+const SRCH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const cbx=(k,l,ph,v)=>`<div class="cb" id="cb-${k}"><div class="cbbox"><label for="h-${k}">${l}</label><input id="h-${k}" role="combobox" aria-expanded="false" aria-controls="cbl-${k}" aria-autocomplete="list" placeholder="${esc(ph)}" value="${esc(v)}"><button type="button" class="clr" data-clr="${k}" aria-label="Clear ${l.toLowerCase()}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></button></div><ul class="cbl" id="cbl-${k}" role="listbox" hidden></ul></div>`;
+const CITIES=Object.keys(AREAS);
+const findCity=v=>CITIES.find(c=>c.toLowerCase()===v.trim().toLowerCase()||(CBN[c]||"")===v.trim());
+function matches(list,q,bn){
+  q=q.trim().toLowerCase();if(!q)return list;
+  const a=[],b=[];for(const n of list){const t=n.toLowerCase(),x=(bn[n]||"");if(t.startsWith(q)||x.startsWith(q))a.push(n);else if(t.includes(" "+q)||t.includes("-"+q)||t.includes(q)||x.includes(q))b.push(n)}
+  return a.concat(b);
+}
+function hero(){
+  const c=S.loc?.city||"Dhaka";
+  return `<div class="hero"><h1>All the <em>best offers</em><br>right ${NATURE} near you</h1><p class="sub">See which brands near you are running discounts and when each offer ends.</p><form class="finder" id="finder" autocomplete="off">${cbx("city","City","Search your city",c)}${cbx("area","Area","Search your area, e.g. Shantinagar",S.loc?.area||"")}<button class="go" type="submit" aria-label="Show offers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="err" id="ferr" hidden></p></form>${S.loc?`<p class="done">Showing offers for <b>${esc(place())}</b></p>`:""}</div>`;
+}
+function bwall(pop){
+  const cell=([k,b])=>{const lk=slug(b.n);if(LOGOS[lk])return `<a class="lc" href="#brand-${k}" aria-label="${esc(b.n)}"${LBG[lk]?` style="background:${LBG[lk]}"`:""}><img src="${LOGOS[lk]}" alt="${esc(b.n)} logo" style="max-width:70%;max-height:56%;object-fit:contain"></a>`;let [bg]=pal(b.n);const tx=bg==="#f4b400"?"#a87800":bg;return `<a class="lc" href="#brand-${k}" aria-label="${esc(b.n)}"><span class="lw" style="color:${tx}"><i style="background:${bg};color:${pal(b.n)[1]}">${esc(abbr(b.n))}</i>${esc(b.n)}</span></a>`};
+  const half=Math.ceil(pop.length/2),r1=pop.slice(0,half),r2=pop.slice(half);
+  const track=(r,rev)=>`<div class="mq${rev?" rev":""}"><div class="tr">${r.map(cell).join("")}</div><div class="tr" aria-hidden="true">${r.map(cell).join("")}</div></div>`;
+  return `<section class="bwall"><h2>Brands with live <em>offers</em></h2>${track(r1)}${track(r2,1)}</section>`;
+}
+const app=document.getElementById("app");
+function home(){
+  rid=0;
+  if(S.cat!=="all"||S.q)return `<div class="wrap">${hero()}<div id="start"></div>${offersBody()}</div>`;
+  const all=list("all");
+  const soon=all.filter(o=>o.end).sort((a,b)=>diff(a.end)-diff(b.end));
+  const rows=CATS.slice(1).map(([k,l])=>row(l,list(k))).join("");
+  const pop=Object.entries(B).filter(([,b])=>b.o.length&&b.c!=="events");
+  return `<div class="wrap">${hero()}<div id="start"></div><div class="hello"><h1>${esc(hi())}</h1><p>${all.length} live offers from ${pop.length} brands</p></div>
+  ${rows}
+  </div>${bwall(pop)}<div class="wrap">
+  <section><div class="head"><h2>All offers<span>${all.length}</span></h2></div>${grid(all)}<p class="note">Offers checked on ${fmt(CH)} from each brand's official website or news. Always confirm the final terms with the brand.</p></section>
+  <section><div class="forb"><div><h2>Running a sale?</h2><p>List your offer on Cholo Kini for free.</p></div><a class="btn" href="#for-brands">List your offer</a></div></section></div>`;
+}
+function offersBody(){
+  const r=list();
+  return `<section style="padding-top:20px"><div class="head" style="flex-wrap:wrap"><h2>${S.q?`Results for “${esc(S.q)}”`:esc(catName(S.cat))}<span>${r.length}</span></h2><div class="tabs">${CATS.map(([k,l])=>`<button data-cat="${k}" class="${S.cat===k?"on":""}">${esc(l)}</button>`).join("")}</div><div class="tabs">${[["top","Top picks"],["ending","Ending soon"],["az","Brand A–Z"]].map(([k,l])=>`<button data-sort="${k}" class="${S.sort===k?"on":""}">${l}</button>`).join("")}</div></div>${grid(r)}<p class="note">Offers checked on ${fmt(CH)}. Always confirm the final terms with the brand.</p></section>`;
+}
+const offers=()=>`<div class="wrap">${offersBody()}</div>`;
+function brands(){
+  const g={};Object.entries(B).sort((a,b)=>a[1].n.localeCompare(b[1].n)).forEach(([k,b])=>{if(S.cat!=="all"&&b.c!==S.cat)return;const L=/[a-z]/i.test(b.n[0])?b.n[0].toUpperCase():"#";(g[L]=g[L]||[]).push([k,b])});
+  return `<div class="wrap"><section style="padding-top:20px"><div class="head"><h2>Brands A to Z</h2></div><div class="az">${Object.entries(g).map(([L,a])=>`<div><h3>${L}</h3>${a.map(([k,b])=>{const n=b.o.filter(live).length;return `<a href="#brand-${k}">${esc(b.n)}<span>${n?n+" live":"No offers now"}</span></a>`}).join("")}</div>`).join("")}</div></section></div>`;
+}
+function brand(k){
+  const b=B[k];if(!b)return nf();rid=0;
+  const r=b.o.filter(live);const rel=O.filter(live).filter(o=>o.c===b.c&&slug(o.b)!==k);
+  return `<div class="wrap"><div class="crumb"><a href="#brands">Brands</a> / ${esc(b.n)}</div><div class="bhead"><i style="background:${pal(b.n)[0]};color:${pal(b.n)[1]};border:0;font-size:24px">${esc(abbr(b.n))}</i><div><h1>${esc(b.n)}</h1><p>${esc(catName(b.c))} · ${r.length} live offer${r.length===1?"":"s"}</p></div>${b.url?`<a class="btn line" href="${esc(b.url)}" target="_blank" rel="noopener">Visit website</a>`:""}</div><section>${grid(r,"No live offers from "+esc(b.n)+" right now")}</section>${row("Similar offers",rel)}</div>`;
+}
+function offer(id){
+  const o=O.find(x=>x.id===id);if(!o)return nf();rid=0;
+  const w=when(o);const rel=O.filter(live).filter(x=>x.c===o.c&&x.id!==o.id);
+  return `<div class="wrap"><div class="crumb"><a href="#offers">Offers</a> / <a href="#brand-${slug(o.b)}">${esc(o.b)}</a></div><div class="detail">${tile(o)}<div><a href="#brand-${slug(o.b)}" style="color:var(--red2);font-weight:600">${esc(o.b)}</a><h1>${esc(o.disc)}</h1><p style="margin:0 0 6px;font-weight:500">${esc(o.p)}</p><p style="margin:0;color:var(--mute)">${esc(o.d)}</p><dl class="facts">${o.start?`<dt>Starts</dt><dd>${fmt(o.start)}</dd>`:""}<dt>Valid until</dt><dd>${o.end?fmt(o.end):"Not stated by the brand"} <span class="tag ${w.k}" style="margin-left:6px">${esc(w.t)}</span></dd><dt>Where</dt><dd>${esc(o.where||o.ch)}</dd><dt>City</dt><dd>${esc(o.city||"All Bangladesh")}</dd><dt>Checked</dt><dd>${fmt(CH)}</dd></dl><div class="acts">${o.url?`<a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">${o.src?"Read on "+esc(o.src):"Go to offer"}</a>`:""}<button class="btn line" id="copy">Copy link</button></div><p class="note">${o.sample?"This is a sample offer for the preview. The restaurant name and deal are made up.":`From ${esc(o.b)}'s official sources.`} ${o.sample?"":" Offers can change, so check with the brand before you buy."}</p></div></div>${row("More "+catName(o.c).toLowerCase(),rel)}</div>`;
+}
+function forBrands(){
+  return `<div class="wrap"><section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;align-items:start;padding-top:40px"><div><h1 style="font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0 0 10px;font-weight:600">List your offer, free</h1><p style="color:var(--mute);margin:0 0 20px">Tell us what's on sale and until when. We check it against your official page and publish it, usually the same day. Ask us about featured spots if you want extra visibility.</p></div><form class="f" id="lst"><div class="two"><label>Brand name<input id="f-brand" required></label><label>Category<select id="f-cat">${CATS.slice(1).map(c=>`<option>${c[1]}</option>`).join("")}</select></label></div><label>Offer details<textarea id="f-offer" rows="3" required placeholder="e.g. Flat 20% off winter jackets, in-store and online"></textarea></label><div class="two"><label>Start date<input id="f-start" type="date"></label><label>End date<input id="f-end" type="date" required></label></div><div class="two"><label>City<select id="f-city"><option>All Bangladesh</option>${Object.keys(AREAS).map(c=>`<option>${c}</option>`).join("")}</select></label><label>Areas or outlets<input id="f-areas" placeholder="e.g. Gulshan, Dhanmondi"></label></div><label>Link to official post or website<input id="f-link" type="url" placeholder="https://"></label><div class="two"><label>Your name<input id="f-name" required></label><label>Phone or email<input id="f-contact" required></label></div><button class="btn" type="submit">Send offer</button><p class="ok" id="ok" hidden>Thanks! This preview doesn't send forms yet, so nothing was submitted. It will be connected before launch.</p></form></section></div>`;
+}
+const nf=()=>`<div class="wrap"><section>${empty("We couldn't find that page")}</section></div>`;
+function render(){
+  const h=location.hash.slice(1)||"home";let v="home";
+  if(h==="offers"){app.innerHTML=offers();v="offers"}
+  else if(h==="brands"){app.innerHTML=brands();v="brands"}
+  else if(h==="for-brands"){app.innerHTML=forBrands();v="for-brands"}
+  else if(h.startsWith("brand-")){app.innerHTML=brand(h.slice(6));v="brands"}
+  else if(h.startsWith("offer-")){app.innerHTML=offer(h.slice(6));v="offers"}
+  else app.innerHTML=home();
+  document.querySelectorAll(".nav a[data-r]").forEach(a=>a.classList.toggle("on",a.dataset.r===v));
+  
+  store();
+}
+const dlg=document.getElementById("dlg"),lc=document.getElementById("l-city"),la=document.getElementById("l-area"),pk=document.getElementById("picks");
+lc.innerHTML=Object.keys(AREAS).map(c=>`<option>${c}</option>`).join("");
+const picks=()=>{pk.innerHTML=AREAS[lc.value].map(a=>`<button type="button" data-area="${esc(a)}">${esc(a)}</button>`).join("")};
+lc.addEventListener("change",()=>{la.value="";picks()});
+document.getElementById("locbtn")?.addEventListener("click",()=>{lc.value=S.loc?.city||"Dhaka";picks();la.value=S.loc?.area||"";if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+document.getElementById("l-cancel").addEventListener("click",()=>dlg.close());
+document.getElementById("locform").addEventListener("submit",e=>{e.preventDefault();S.loc={city:lc.value,area:la.value.trim()};put("ck-loc",S.loc);dlg.close();render()});
+pk.addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b){la.value=b.dataset.area;la.focus()}});
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-cat]");
+  if(c){S.cat=c.dataset.cat;render();return}
+  const t=e.target.closest("[data-sort]");
+  if(t){S.sort=t.dataset.sort;render();return}
+  const cl=e.target.closest("[data-clr]");
+  if(cl){const k=cl.dataset.clr,i=document.getElementById("h-"+k);i.value="";if(k==="city")document.getElementById("h-area").value="";i.focus();cbOpen(k);return}
+  const a=e.target.closest("[data-scroll]");
+  if(a){const r=document.getElementById(a.dataset.scroll);r.scrollBy({left:a.dataset.d*r.clientWidth*.8,behavior:"smooth"});return}
+  if(e.target.id==="copy"){const b=e.target;navigator.clipboard.writeText(location.href).then(()=>b.textContent="Link copied",()=>b.textContent="Copy failed")}
+});
+document.addEventListener("submit",e=>{if(e.target.id==="lst"){e.preventDefault();document.getElementById("ok").hidden=false}
+  if(e.target.id==="finder"){e.preventDefault();const c=findCity(document.getElementById("h-city").value);if(!c){const er=document.getElementById("ferr");er.textContent="Please choose a city from the list.";er.hidden=false;return}S.loc={city:c,area:document.getElementById("h-area").value.trim()};put("ck-loc",S.loc);render();document.getElementById("start")?.scrollIntoView({behavior:"smooth"})}});
+function cbOpen(k,all){
+  const inp=document.getElementById("h-"+k),ul=document.getElementById("cbl-"+k),box=document.getElementById("cb-"+k);if(!inp)return;
+  let items,suf,head;
+  if(k==="city"){items=matches(CITIES,all&&findCity(inp.value)?"":inp.value,CBN);head="Cities";suf=n=>CBN[n]||""}
+  else{const c=findCity(document.getElementById("h-city").value);if(!c){ul.innerHTML=`<li class="none">Choose your city first</li>`;ul.hidden=false;box.classList.add("open");inp.setAttribute("aria-expanded","true");return}
+    const q=all&&AREAS[c].some(n=>n.toLowerCase()===inp.value.trim().toLowerCase())?"":inp.value;items=matches(AREAS[c],q,ABN);head=q.trim()?"Did you mean:":"Areas in "+c;suf=()=>c}
+  items=items.slice(0,80);
+  ul.innerHTML=`<li class="hd" role="presentation">${head}</li>`+(items.length?items.map((n,i)=>`<li role="option" id="o-${k}-${i}" data-v="${esc(n)}">${SRCH}<span>${esc(n)}</span><small>${esc(suf(n))}</small></li>`).join(""):`<li class="none">${k==="area"?"No match. You can still use what you typed.":"No city found"}</li>`);
+  ul.hidden=false;box.classList.add("open");inp.setAttribute("aria-expanded","true");ul.dataset.a="-1";
+}
+function cbClose(k){const ul=document.getElementById("cbl-"+k);if(!ul)return;ul.hidden=true;document.getElementById("cb-"+k).classList.remove("open");document.getElementById("h-"+k).setAttribute("aria-expanded","false")}
+function cbPick(k,v){document.getElementById("h-"+k).value=v;cbClose(k);if(k==="city"){document.getElementById("h-area").value="";document.getElementById("h-area").focus()}}
+document.addEventListener("focusin",e=>{const m=e.target.id&&e.target.id.match(/^h-(city|area)$/);if(m)cbOpen(m[1],true)});
+document.addEventListener("input",e=>{const m=e.target.id&&e.target.id.match(/^h-(city|area)$/);if(m){cbOpen(m[1]);document.getElementById("ferr").hidden=true}});
+document.addEventListener("focusout",e=>{const m=e.target.id&&e.target.id.match(/^h-(city|area)$/);if(m)setTimeout(()=>{if(!document.getElementById("cb-"+m[1])?.contains(document.activeElement))cbClose(m[1])},120)});
+document.addEventListener("mousedown",e=>{const o=e.target.closest(".cbl li[role=option]");if(o){e.preventDefault();cbPick(o.closest(".cbl").id.slice(4),o.dataset.v)}});
+document.addEventListener("keydown",e=>{const m=e.target.id&&e.target.id.match(/^h-(city|area)$/);if(!m)return;const k=m[1],ul=document.getElementById("cbl-"+k),os=[...ul.querySelectorAll("li[role=option]")];let a=+ul.dataset.a;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(ul.hidden)cbOpen(k);a=Math.max(0,Math.min(os.length-1,a+(e.key==="ArrowDown"?1:-1)));os.forEach((o,i)=>o.classList.toggle("act",i===a));ul.dataset.a=a;if(os[a]){os[a].scrollIntoView({block:"nearest"});e.target.setAttribute("aria-activedescendant",os[a].id)}}
+  else if(e.key==="Enter"&&!ul.hidden&&a>=0&&os[a]){e.preventDefault();cbPick(k,os[a].dataset.v)}
+  else if(e.key==="Escape")cbClose(k)});
+const qi=document.getElementById("q"),sb=document.getElementById("sbox"),sbt=document.getElementById("sbtn");
+const sopen=o=>{sb.hidden=!o;sbt.setAttribute("aria-expanded",o);if(o)qi.focus()};
+sbt.addEventListener("click",()=>sopen(sb.hidden));
+document.getElementById("sclose").addEventListener("click",()=>{sopen(false);sbt.focus()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sb.hidden)sopen(false)});
+qi.addEventListener("input",()=>{S.q=qi.value;const h=location.hash.slice(1);if(h&&h!=="home"&&h!=="offers")location.hash="offers";else render();qi.focus()});
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
